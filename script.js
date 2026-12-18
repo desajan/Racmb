@@ -154,6 +154,12 @@ if (membersGrid && members.length) {
 
 const menuButton = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('#mobile-menu');
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader) {
+  const updateHeader = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+}
 if (menuButton && mobileMenu) {
   const closeMenu = () => {
     mobileMenu.hidden = true;

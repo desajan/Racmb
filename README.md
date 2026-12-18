@@ -9,6 +9,8 @@ Open `index.html` for a local preview. Deploy this folder as the root of a Verce
 - `members.html`: Board of Directors, followed by regular members.
 - `projects.html`: redirects older bookmarks to Events.
 
+The landing page uses the standalone club logo with a photo-free animated hero. Its logo, background orbits and section reveals are styled in `style.css`; visitors who request reduced motion see a static version. The separate presidential theme artwork was removed from the site. `images/logo/logo.png` supplies the header, hero and theme-section logo.
+
 The archive records are in `data/events-2026.js`. Event images are in `images/events/2026/`. To add or correct an event, edit its title, category, summary, post date, permalink and image path in that data file. Categories currently used are Service, Learning, Fellowship, Culture and Leadership. The event count badge in `events.html` and the homepage event link should be updated if the archive count changes.
 
 ## Update people and contacts
