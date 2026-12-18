@@ -1,13 +1,6 @@
 function initWelcomeStinger() {
   const stinger = document.getElementById('welcome-stinger');
-  if (!stinger || (location.hash && location.hash !== '#home') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  try {
-    if (sessionStorage.getItem('racmb-welcome-seen') === '1') return;
-    sessionStorage.setItem('racmb-welcome-seen', '1');
-  } catch (_) {
-    // The intro can still play if the browser blocks session storage.
-  }
+  if (!stinger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   stinger.hidden = false;
   let dismissed = false;
@@ -15,13 +8,13 @@ function initWelcomeStinger() {
     if (dismissed) return;
     dismissed = true;
     stinger.classList.add('is-leaving');
-    window.setTimeout(() => { stinger.hidden = true; }, 500);
+    window.setTimeout(() => { stinger.hidden = true; }, 650);
     document.removeEventListener('keydown', skipOnEscape);
   };
   const skipOnEscape = event => { if (event.key === 'Escape') dismiss(); };
   stinger.querySelector('.welcome-stinger-skip').addEventListener('click', dismiss);
   document.addEventListener('keydown', skipOnEscape);
-  window.setTimeout(dismiss, 1700);
+  window.setTimeout(dismiss, 1950);
 }
 initWelcomeStinger();
 
