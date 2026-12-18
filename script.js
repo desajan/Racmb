@@ -192,11 +192,13 @@ const focusAreas = [
   'Disease Prevention and Treatment',
   'Peace and Conflict Prevention / Resolution'
 ];
+const focusColors = ['#c51b63', '#e9a634', '#387cbd', '#69a34a', '#168f87', '#7669b7', '#173f68'];
 const focusCarousel = document.querySelector('#focus-carousel');
 if (focusCarousel) {
   const number = document.querySelector('#focus-number');
   const title = document.querySelector('#focus-title');
   const progress = document.querySelector('#focus-progress');
+  const markers = document.querySelectorAll('.hero-logo-orbit .orbit-dot');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0;
   let transition;
@@ -206,6 +208,8 @@ if (focusCarousel) {
     number.textContent = label;
     title.textContent = focusAreas[current];
     progress.textContent = `${label} / 07`;
+    focusCarousel.style.setProperty('--focus-color', focusColors[current]);
+    markers.forEach((marker, index) => marker.classList.toggle('is-active', index === current));
     focusCarousel.classList.remove('is-switching');
   };
   const move = step => {
