@@ -199,6 +199,7 @@ if (focusCarousel) {
   const title = document.querySelector('#focus-title');
   const progress = document.querySelector('#focus-progress');
   const markers = document.querySelectorAll('.hero-logo-orbit .orbit-dot');
+  const scene = focusCarousel.closest('.hero-scene');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0;
   let transition;
@@ -209,16 +210,21 @@ if (focusCarousel) {
     title.textContent = focusAreas[current];
     progress.textContent = `${label} / 07`;
     focusCarousel.style.setProperty('--focus-color', focusColors[current]);
-    markers.forEach((marker, index) => marker.classList.toggle('is-active', index === current));
+    markers.forEach((marker, index) => {
+      const active = index === current;
+      marker.classList.toggle('is-active', active);
+      marker.setAttribute('aria-pressed', String(active));
+    });
     focusCarousel.classList.remove('is-switching');
   };
-  const move = step => {
-    current = (current + step + focusAreas.length) % focusAreas.length;
+  const select = index => {
+    current = index;
     window.clearTimeout(transition);
     if (reducedMotion) { show(); return; }
     focusCarousel.classList.add('is-switching');
     transition = window.setTimeout(show, 220);
   };
+  const move = step => select((current + step + focusAreas.length) % focusAreas.length);
   const pause = () => window.clearInterval(timer);
   const play = () => {
     pause();
@@ -226,10 +232,11 @@ if (focusCarousel) {
   };
   document.querySelector('#focus-prev')?.addEventListener('click', () => move(-1));
   document.querySelector('#focus-next')?.addEventListener('click', () => move(1));
-  focusCarousel.addEventListener('mouseenter', pause);
-  focusCarousel.addEventListener('mouseleave', play);
-  focusCarousel.addEventListener('focusin', pause);
-  focusCarousel.addEventListener('focusout', event => { if (!focusCarousel.contains(event.relatedTarget)) play(); });
+  markers.forEach((marker, index) => marker.addEventListener('click', () => select(index)));
+  scene.addEventListener('mouseenter', pause);
+  scene.addEventListener('mouseleave', play);
+  scene.addEventListener('focusin', pause);
+  scene.addEventListener('focusout', event => { if (!scene.contains(event.relatedTarget)) play(); });
   document.addEventListener('visibilitychange', () => document.hidden ? pause() : play());
   play();
 }

@@ -412,11 +412,12 @@ em { font-style: normal; color: var(--accent); }
 .hero-proof strong { color: var(--accent); font: 800 1.2rem Manrope,sans-serif; }
 .hero-proof-divider { width: 1px; height: 17px; background: #cbd2dc; }
 
-.hero-scene { position: relative; width: min(100%,500px); height: 540px; justify-self: end; isolation: isolate; animation: rise-in .9s .15s both; }
-.hero-logo-orbit { position: absolute; top: 14px; left: 50%; width: min(calc(100% - 38px),340px); aspect-ratio: 1; transform: translateX(-50%); border: 1px dashed #bcc9d8; border-radius: 50%; }
+.hero-scene { position: relative; width: min(100%,500px); height: 620px; justify-self: end; isolation: isolate; animation: rise-in .9s .15s both; }
+.hero-logo-orbit { position: absolute; top: 46px; left: 50%; width: min(calc(100% - 38px),340px); aspect-ratio: 1; transform: translateX(-50%); border: 1px dashed #bcc9d8; border-radius: 50%; }
 .hero-logo-orbit::before { content: ''; position: absolute; inset: 17px; border: 1px solid #e3e8ee; border-radius: 50%; }
-.orbit-dot { position: absolute; z-index: 1; display: block; width: 15px; height: 15px; border: 2px solid #fff; border-radius: 50%; background: var(--marker-color); box-shadow: 0 0 0 5px color-mix(in srgb,var(--marker-color) 16%,white); transform: translate(-50%,-50%); transition: transform .35s ease, box-shadow .35s ease; }
-.orbit-dot.is-active { transform: translate(-50%,-50%) scale(1.35); box-shadow: 0 0 0 8px color-mix(in srgb,var(--marker-color) 20%,white), 0 4px 12px color-mix(in srgb,var(--marker-color) 40%,transparent); }
+.orbit-dot { position: absolute; z-index: 1; display: grid; place-items: center; width: 78px; height: 78px; padding: 8px; border: 2px solid var(--marker-color); border-radius: 50%; background: color-mix(in srgb,var(--marker-color) 11%,white); color: var(--navy); box-shadow: 0 7px 17px rgba(20,41,73,.08); cursor: pointer; font: 800 .57rem/1.14 Manrope,sans-serif; text-align: center; text-wrap: balance; transform: translate(-50%,-50%); transition: transform .3s ease, box-shadow .3s ease, background .3s ease; }
+.orbit-dot:hover, .orbit-dot.is-active { transform: translate(-50%,-50%) scale(1.07); box-shadow: 0 0 0 6px color-mix(in srgb,var(--marker-color) 16%,white), 0 8px 18px rgba(20,41,73,.1); background: color-mix(in srgb,var(--marker-color) 19%,white); }
+.orbit-dot:focus-visible { outline: 3px solid var(--navy); outline-offset: 5px; }
 .orbit-dot-one { top: 0; left: 50%; --marker-color: #c51b63; }
 .orbit-dot-two { top: 19%; left: 89%; --marker-color: #e9a634; }
 .orbit-dot-three { top: 61%; left: 99%; --marker-color: #387cbd; }
@@ -424,9 +425,9 @@ em { font-style: normal; color: var(--accent); }
 .orbit-dot-five { top: 95%; left: 28%; --marker-color: #168f87; }
 .orbit-dot-six { top: 61%; left: 1%; --marker-color: #7669b7; }
 .orbit-dot-seven { top: 19%; left: 11%; --marker-color: #173f68; }
-.hero-logo-center { position: absolute; top: 67px; left: 50%; display: grid; place-items: center; width: min(56%,235px); aspect-ratio: 1; transform: translateX(-50%); border: 1px solid #e8e5e4; border-radius: 50%; background: #fff; box-shadow: 0 20px 42px rgba(20,41,73,.1), inset 0 0 38px rgba(240,224,232,.25); }
-.hero-club-logo-window { position: relative; display: block; width: 210px; height: 90px; overflow: hidden; }
-.hero-club-logo-window img { position: absolute; top: -63px; left: 0; width: 210px; height: 210px; max-width: none; }
+.hero-logo-center { position: absolute; top: 114px; left: 50%; display: grid; place-items: center; width: min(50%,205px); aspect-ratio: 1; transform: translateX(-50%); border: 1px solid #e8e5e4; border-radius: 50%; background: #fff; box-shadow: 0 20px 42px rgba(20,41,73,.1), inset 0 0 38px rgba(240,224,232,.25); }
+.hero-club-logo-window { position: relative; display: block; width: 185px; height: 78px; overflow: hidden; }
+.hero-club-logo-window img { position: absolute; top: -56px; left: 0; width: 185px; height: 185px; max-width: none; }
 .focus-carousel { --focus-color: #c51b63; position: absolute; z-index: 2; right: 2%; bottom: 9px; left: 2%; min-height: 164px; padding: 19px 22px 17px; border: 1px solid #e2e5eb; border-radius: 18px; background: rgba(255,255,255,.97); box-shadow: 0 20px 48px rgba(20,41,73,.14); }
 .focus-carousel-top, .focus-carousel-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .focus-carousel-top { color: var(--muted); font-size: .66rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
@@ -460,5 +461,6 @@ em { font-style: normal; color: var(--accent); }
 @media (min-width: 901px) { .theme-layout { grid-template-columns: .95fr 1.05fr; } }
 @media (max-width: 1050px) { .hero-grid { gap: 25px; } .hero h1 { font-size: clamp(3.1rem,5vw,4.9rem); } }
 @media (max-width: 900px) { .hero { min-height: 0; padding: 66px 0 78px; } .hero-grid { grid-template-columns: 1fr; gap: 38px; } .hero-scene { justify-self: center; } .hero h1 { font-size: clamp(3.1rem,8vw,5rem); } }
-@media (max-width: 640px) { .hero { padding: 58px 0 68px; } .hero h1 { font-size: clamp(2.7rem,9vw,3.8rem); } .hero-intro { font-size: .99rem; } .hero-scene { width: min(100%,410px); height: 470px; } .hero-logo-orbit { top: 8px; width: min(calc(100% - 20px),305px); } .hero-logo-center { top: 53px; width: min(65%,215px); } .hero-club-logo-window { width: 185px; height: 80px; } .hero-club-logo-window img { top: -56px; width: 185px; height: 185px; } .focus-carousel { bottom: 4px; padding: 15px 17px 12px; min-height: 151px; } .focus-carousel-main { min-height: 68px; gap: 12px; } .focus-carousel-main strong { min-width: 50px; font-size: 2.5rem; } .focus-carousel-main span { font-size: 1rem; } .focus-carousel-top { font-size: .57rem; } .theme-club-art { min-height: 340px; } .theme-brand-stage { min-height: 310px; } .thematic-logo-window { width: min(100%,340px); } }
+@media (max-width: 640px) { .hero { padding: 58px 0 68px; } .hero h1 { font-size: clamp(2.7rem,9vw,3.8rem); } .hero-intro { font-size: .99rem; } .hero-scene { width: min(100%,410px); height: 510px; } .hero-logo-orbit { top: 40px; width: 260px; } .orbit-dot { width: 70px; height: 70px; padding: 6px; font-size: .51rem; } .hero-logo-center { top: 94px; width: 152px; } .hero-club-logo-window { width: 140px; height: 60px; } .hero-club-logo-window img { top: -42px; width: 140px; height: 140px; } .focus-carousel { bottom: 4px; padding: 15px 17px 12px; min-height: 151px; } .focus-carousel-main { min-height: 68px; gap: 12px; } .focus-carousel-main strong { min-width: 50px; font-size: 2.5rem; } .focus-carousel-main span { font-size: 1rem; } .focus-carousel-top { font-size: .57rem; } .theme-club-art { min-height: 340px; } .theme-brand-stage { min-height: 310px; } .thematic-logo-window { width: min(100%,340px); } }
 @media (max-width: 390px) { .focus-carousel-main span { font-size: .93rem; } }
+@media (max-width: 350px) { .hero-logo-orbit { width: 228px; top: 42px; } .orbit-dot { width: 62px; height: 62px; padding: 4px; font-size: .47rem; } .hero-logo-center { top: 90px; width: 138px; } .hero-club-logo-window { width: 126px; height: 54px; } .hero-club-logo-window img { top: -38px; width: 126px; height: 126px; } }
