@@ -1,3 +1,30 @@
+function initWelcomeStinger() {
+  const stinger = document.getElementById('welcome-stinger');
+  if (!stinger || (location.hash && location.hash !== '#home') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  try {
+    if (sessionStorage.getItem('racmb-welcome-seen') === '1') return;
+    sessionStorage.setItem('racmb-welcome-seen', '1');
+  } catch (_) {
+    // The intro can still play if the browser blocks session storage.
+  }
+
+  stinger.hidden = false;
+  let dismissed = false;
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    stinger.classList.add('is-leaving');
+    window.setTimeout(() => { stinger.hidden = true; }, 500);
+    document.removeEventListener('keydown', skipOnEscape);
+  };
+  const skipOnEscape = event => { if (event.key === 'Escape') dismiss(); };
+  stinger.querySelector('.welcome-stinger-skip').addEventListener('click', dismiss);
+  document.addEventListener('keydown', skipOnEscape);
+  window.setTimeout(dismiss, 1700);
+}
+initWelcomeStinger();
+
 const board = [
   { name: 'Rtr. Sajwal Chaulagain', role: 'President', image: 'sajwal-chaulagain', email: 'de.sajwal@gmail.com', phone: '9843128207', instagram: 'https://www.instagram.com/de.sajan/' },
   { name: 'Rtr. Bhupendra Pratap Singh', role: 'Immediate Past President', image: 'bhupendra-pratap-singh', email: 'bhupendrapratapsingh767@gmail.com', phone: '9863900917', instagram: 'https://www.instagram.com/rtrbhupendrapratapsingh/' },
