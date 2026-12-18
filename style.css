@@ -144,7 +144,8 @@ em { font-style: normal; color: var(--accent); }
 .family-parent .family-leaders, .family-parent .family-leader { border-color: #49617f; }
 .family-leader { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--line); text-align: left; }
 .family-leader:last-child { padding-bottom: 0; border: 0; }
-.family-avatar { width: 42px; height: 42px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 23%; background: #e9edf2; }
+.family-avatar { width: 66px; height: 66px; flex: none; border: 2px solid #fff; border-radius: 50%; object-fit: cover; object-position: center 25%; background: #e9edf2; box-shadow: 0 3px 12px rgba(20,41,73,.12); }
+.family-parent .family-avatar { width: 74px; height: 74px; }
 .family-person { display: grid; gap: 1px; min-width: 0; }
 .family-person span { color: var(--muted); font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .family-parent .family-person span { color: #c5d1e0; }
@@ -418,7 +419,7 @@ em { font-style: normal; color: var(--accent); }
 .orbit-dot { position: absolute; z-index: 1; display: grid; place-items: center; width: 68px; height: 68px; padding: 5px; border: 2px solid var(--marker-color); border-radius: 50%; background: color-mix(in srgb,var(--marker-color) 11%,white); color: var(--navy); box-shadow: 0 7px 17px rgba(20,41,73,.08); cursor: pointer; text-align: center; transform: translate(-50%,-50%); transition: box-shadow .3s ease, background .3s ease; }
 .orbit-dot-content { display: grid; justify-items: center; gap: 2px; width: 100%; font: 800 .48rem/1.12 Manrope,sans-serif; text-wrap: balance; }
 .orbit-dot-content strong { color: var(--marker-color); font: 800 .73rem/1 Manrope,sans-serif; }
-.orbit-dot:hover, .orbit-dot.is-active { box-shadow: 0 0 0 5px color-mix(in srgb,var(--marker-color) 16%,white), 0 8px 18px rgba(20,41,73,.1); background: color-mix(in srgb,var(--marker-color) 19%,white); }
+.orbit-dot:hover { box-shadow: 0 0 0 5px color-mix(in srgb,var(--marker-color) 16%,white), 0 8px 18px rgba(20,41,73,.1); background: color-mix(in srgb,var(--marker-color) 19%,white); }
 .orbit-dot:focus-visible { outline: 3px solid var(--navy); outline-offset: 5px; }
 .orbit-dot-one { top: 0; left: 50%; --marker-color: #c51b63; }
 .orbit-dot-two { top: 19%; left: 89%; --marker-color: #e9a634; }

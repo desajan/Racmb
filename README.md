@@ -9,14 +9,14 @@ Open `index.html` for a local preview. Deploy this folder as the root of a Verce
 - `members.html`: Board of Directors, followed by regular members.
 - `projects.html`: redirects older bookmarks to Events.
 
-The landing page uses `images/logo/clublogo.png` in the header and fixed circular hero logo. Seven smaller colored circles overlap the rotating outer ring, each with a number and short focus-area name. The labels counter-rotate so they stay upright. Their full names are available on hover and to screen readers. Edit the labels and full names in `index.html` and their colors in `style.css`. Clicking a circle highlights it; the highlight also moves automatically. Visitors who request reduced motion see a static ring. The theme section uses a larger `images/logo/thematiclogo.png` with a gentle floating animation. The header logo and section reveals are styled in `style.css`.
+The landing page uses `images/logo/clublogo.png` in the header and fixed circular hero logo. Seven smaller colored circles overlap the rotating outer ring, each with a number and short focus-area name. The labels counter-rotate so they stay upright. Clicking any circle opens the [Rotary areas of focus page](https://rotary.ie/foundation/areas-of-focus/) in a new tab. Edit the labels and full names in `index.html` and their colors in `style.css`. Visitors who request reduced motion see a static ring. The theme section uses a larger `images/logo/thematiclogo.png` with a gentle floating animation. The header logo and section reveals are styled in `style.css`.
 
 The archive records are in `data/events-2026.js`. Event images are in `images/events/2026/`. To add or correct an event, edit its title, category, summary, post date, permalink and image path in that data file. Categories currently used are Service, Learning, Fellowship, Culture and Leadership. The event count badge in `events.html` and the homepage event link should be updated if the archive count changes.
 
 ## Update people and contacts
 
 - Board and member details are at the top of `script.js`. Each profile shows phone, email and Instagram, with clickable icons for real details. Empty fields display the requested `970******` and `contactgmail@gmail.com` placeholders and cannot be clicked. Board photos are `images/bod/<image>.jpg`.
-- The family clubs and leaders are in the `id="family"` section of `index.html`. The Interact Club of Matribhumi Baluwatar secretary still has an editable placeholder. Other missing contacts are displayed as placeholders.
+- The family clubs and leaders are in the `id="family"` section of `index.html`. Uploaded portraits for Rabin Dhakal, Pankaj Rimal and Anusha Sapkota are in `images/Family/`; leaders without portraits use `images/bod/photo-placeholder.svg`. The Interact Club of Matribhumi Baluwatar secretary still has an editable placeholder. Other missing contacts are displayed as placeholders.
 - The club social URLs are in the contact section and all page footers. `Email us to join` opens a prefilled Gmail draft; the visitor chooses whether to send it.
 
 ## Optional automatic Instagram updates

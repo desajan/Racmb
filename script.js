@@ -183,34 +183,6 @@ if (menuButton && mobileMenu) {
 const year = document.querySelector('#current-year');
 if (year) year.textContent = String(new Date().getFullYear());
 
-const focusOrbit = document.querySelector('.hero-logo-orbit');
-if (focusOrbit) {
-  const markers = [...focusOrbit.querySelectorAll('.orbit-dot')];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let current = 0;
-  let timer;
-  const select = index => {
-    current = index;
-    markers.forEach((marker, markerIndex) => {
-      const active = markerIndex === current;
-      marker.classList.toggle('is-active', active);
-      marker.setAttribute('aria-pressed', String(active));
-    });
-  };
-  const pause = () => window.clearInterval(timer);
-  const play = () => {
-    pause();
-    if (!reducedMotion && !document.hidden) timer = window.setInterval(() => select((current + 1) % markers.length), 6000);
-  };
-  markers.forEach((marker, index) => marker.addEventListener('click', () => select(index)));
-  focusOrbit.addEventListener('mouseenter', pause);
-  focusOrbit.addEventListener('mouseleave', play);
-  focusOrbit.addEventListener('focusin', pause);
-  focusOrbit.addEventListener('focusout', event => { if (!focusOrbit.contains(event.relatedTarget)) play(); });
-  document.addEventListener('visibilitychange', () => document.hidden ? pause() : play());
-  play();
-}
-
 const joinGmail = document.querySelector('#join-gmail');
 if (joinGmail) {
   joinGmail.href = gmailComposeUrl(
