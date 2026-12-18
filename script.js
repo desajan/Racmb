@@ -183,60 +183,30 @@ if (menuButton && mobileMenu) {
 const year = document.querySelector('#current-year');
 if (year) year.textContent = String(new Date().getFullYear());
 
-const focusAreas = [
-  'Water and Sanitation',
-  'Economic and Community Development',
-  'Maternal and Child Health',
-  'Supporting the Environment',
-  'Basic Education and Literacy',
-  'Disease Prevention and Treatment',
-  'Peace and Conflict Prevention / Resolution'
-];
-const focusColors = ['#c51b63', '#e9a634', '#387cbd', '#69a34a', '#168f87', '#7669b7', '#173f68'];
-const focusCarousel = document.querySelector('#focus-carousel');
-if (focusCarousel) {
-  const number = document.querySelector('#focus-number');
-  const title = document.querySelector('#focus-title');
-  const progress = document.querySelector('#focus-progress');
-  const markers = document.querySelectorAll('.hero-logo-orbit .orbit-dot');
-  const scene = focusCarousel.closest('.hero-scene');
+const focusOrbit = document.querySelector('.hero-logo-orbit');
+if (focusOrbit) {
+  const markers = [...focusOrbit.querySelectorAll('.orbit-dot')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0;
-  let transition;
   let timer;
-  const show = () => {
-    const label = String(current + 1).padStart(2, '0');
-    number.textContent = label;
-    title.textContent = focusAreas[current];
-    progress.textContent = `${label} / 07`;
-    focusCarousel.style.setProperty('--focus-color', focusColors[current]);
-    markers.forEach((marker, index) => {
-      const active = index === current;
+  const select = index => {
+    current = index;
+    markers.forEach((marker, markerIndex) => {
+      const active = markerIndex === current;
       marker.classList.toggle('is-active', active);
       marker.setAttribute('aria-pressed', String(active));
     });
-    focusCarousel.classList.remove('is-switching');
   };
-  const select = index => {
-    current = index;
-    window.clearTimeout(transition);
-    if (reducedMotion) { show(); return; }
-    focusCarousel.classList.add('is-switching');
-    transition = window.setTimeout(show, 220);
-  };
-  const move = step => select((current + step + focusAreas.length) % focusAreas.length);
   const pause = () => window.clearInterval(timer);
   const play = () => {
     pause();
-    if (!reducedMotion && !document.hidden) timer = window.setInterval(() => move(1), 4200);
+    if (!reducedMotion && !document.hidden) timer = window.setInterval(() => select((current + 1) % markers.length), 6000);
   };
-  document.querySelector('#focus-prev')?.addEventListener('click', () => move(-1));
-  document.querySelector('#focus-next')?.addEventListener('click', () => move(1));
   markers.forEach((marker, index) => marker.addEventListener('click', () => select(index)));
-  scene.addEventListener('mouseenter', pause);
-  scene.addEventListener('mouseleave', play);
-  scene.addEventListener('focusin', pause);
-  scene.addEventListener('focusout', event => { if (!scene.contains(event.relatedTarget)) play(); });
+  focusOrbit.addEventListener('mouseenter', pause);
+  focusOrbit.addEventListener('mouseleave', play);
+  focusOrbit.addEventListener('focusin', pause);
+  focusOrbit.addEventListener('focusout', event => { if (!focusOrbit.contains(event.relatedTarget)) play(); });
   document.addEventListener('visibilitychange', () => document.hidden ? pause() : play());
   play();
 }
