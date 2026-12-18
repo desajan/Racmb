@@ -347,7 +347,7 @@ function observeReveals(scope = document) {
     revealObserver.observe(item);
   });
 }
-document.querySelectorAll('.section-heading, .about-content, .theme-layout, .work-card, .people-preview-copy, .family-card, .join-copy, .contact-copy, .moment-card, .board-card, .page-hero .container').forEach(item => item.classList.add('reveal-item'));
+document.querySelectorAll('.section-heading, .about-content, .theme-layout, .work-card, .people-preview-copy, .sponsor-copy, .sponsor-panel, .family-card, .join-copy, .contact-copy, .moment-card, .board-card, .page-hero .container').forEach(item => item.classList.add('reveal-item'));
 observeReveals();
 
 function createEventPlaceholder() {

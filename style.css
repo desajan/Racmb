@@ -123,6 +123,23 @@ em { font-style: normal; color: var(--accent); }
 .people-preview-photos img:nth-child(2) { z-index: 1; height: 310px; transform: translateY(-8px); }
 .people-preview-photos img:nth-child(3) { transform: rotate(7deg) translateX(-15px); }
 
+/* Sponsoring Rotary club */
+.sponsor-section { border-block: 1px solid var(--line); background: #f2f5f8; }
+.sponsor-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(32px, 6vw, 90px); }
+.sponsor-copy > p:not(.eyebrow) { max-width: 620px; color: var(--muted); }
+.sponsor-copy .button { margin-top: 10px; }
+.sponsor-panel { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 390px; overflow: hidden; padding: 39px; border-radius: 18px; background: radial-gradient(circle at 95% 0%, #2b4c77, transparent 52%), var(--navy); color: white; box-shadow: 0 18px 45px rgba(20,41,73,.13); }
+.sponsor-panel::before { content: ''; position: absolute; top: -95px; right: -115px; width: 345px; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 38px rgba(255,255,255,.025), 0 0 0 76px rgba(255,255,255,.02); pointer-events: none; }
+.sponsor-panel-label { position: relative; color: #f6bfd7; font-size: .69rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.sponsor-panel p { position: relative; max-width: 330px; margin: 16px 0 24px; font: 800 clamp(1.75rem, 3vw, 2.35rem)/1.2 Manrope, sans-serif; letter-spacing: -.04em; }
+.sponsor-panel-rule { width: 36px; height: 2px; margin-bottom: 20px; background: #f2b438; }
+.sponsor-panel-caption { color: #c8d5e5; font-size: .75rem; font-weight: 700; }
+.sponsor-values { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.sponsor-values span { padding: 6px 10px; border: 1px solid rgba(255,255,255,.24); border-radius: 100px; color: #eef3f9; font-size: .68rem; font-weight: 700; }
+.sponsor-panel a { align-self: flex-start; margin-top: 30px; border-bottom: 1px solid #f6bfd7; color: #f6bfd7; font-size: .82rem; font-weight: 800; }
+.sponsor-panel a:hover { color: white; border-color: white; }
+.sponsor-panel a span { margin-left: 6px; }
+
 /* Club family */
 .family-card { position: relative; padding: 24px; border: 1px solid var(--line); border-radius: 13px; background: white; transition: transform .25s, box-shadow .25s; }
 .family-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
@@ -294,7 +311,7 @@ em { font-style: normal; color: var(--accent); }
 @media (max-width: 900px) {
   .desktop-nav { display: none; }
   .menu-toggle { display: block; }
-  .hero-grid, .about-grid, .theme-layout, .people-preview-grid, .join-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-grid, .about-grid, .theme-layout, .people-preview-grid, .sponsor-grid, .join-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero { padding: 70px 0 85px; }
   .people-preview-photos { max-width: 570px; }
 }
@@ -314,6 +331,7 @@ em { font-style: normal; color: var(--accent); }
   .work-card { min-height: 220px; }
   .family-branches { grid-template-columns: 1fr; }
   .family-card h3 { min-height: 0; }
+  .sponsor-panel { min-height: 340px; padding: 28px; }
   .family-parent { padding: 22px; }
   .family-parent .family-leaders { gap: 12px; }
   .family-parent .family-avatar { height: 190px; }

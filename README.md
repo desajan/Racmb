@@ -4,7 +4,7 @@ Open `index.html` for a local preview. Deploy this folder as the root of a Verce
 
 ## Pages and content
 
-- `index.html`: club introduction, RY 2026–27 theme, work, family, joining and contact.
+- `index.html`: club introduction, RY 2026–27 theme, work, a sponsoring Rotary club introduction, family, joining and contact.
 - `events.html`: 18 curated club activities posted from **1 July 2026** onward, with local images, search, category filters and links to the original Instagram posts. The date shown is the post date, which may differ from the event date. Birthday and greeting posts are excluded. The archive remains visible if Meta access expires.
 - `members.html`: Board of Directors, followed by regular members.
 - `projects.html`: redirects older bookmarks to Events.
@@ -16,7 +16,7 @@ The archive records are in `data/events-2026.js`. Event images are in `images/ev
 ## Update people and contacts
 
 - Board and member details are at the top of `script.js`. Each profile shows phone, email and Instagram, with clickable icons for real details. Empty fields display the requested `970******` and `contactgmail@gmail.com` placeholders and cannot be clicked. Board photos are `images/bod/<image>.jpg`.
-- The family clubs and leaders are in the `id="family"` section of `index.html`. The sponsoring Rotary leaders use larger portrait cards. Uploaded portraits for Rabin Dhakal, Pankaj Rimal and Anusha Sapkota are in `images/Family/`; leaders without portraits use `images/bod/photo-placeholder.svg`. Pankaj and Anusha's phone and email links are filled in. The Interact Club of Matribhumi Baluwatar secretary still has an editable placeholder. Other missing contacts are displayed as placeholders. The About photo is `images/gallery/family.jpg`.
+- The parent Rotary club introduction is in the `id="sponsor"` section of `index.html`; its summary is based on the linked District 3292 club page. The family clubs and leaders are in the `id="family"` section. The sponsoring Rotary leaders use larger portrait cards. Uploaded portraits for Rabin Dhakal, Nirajan Dhungana, Pankaj Rimal and Anusha Sapkota are in `images/Family/`; leaders without portraits use `images/bod/photo-placeholder.svg`. The Rotary president and secretary, plus Pankaj and Anusha, have clickable phone and email links. The Interact Club of Matribhumi Baluwatar secretary still has an editable placeholder. Other missing contacts are displayed as placeholders. The About photo is `images/gallery/family.jpg`.
 - The club social URLs are in the contact section and all page footers. `Email us to join` opens a prefilled Gmail draft; the visitor chooses whether to send it.
 
 ## Optional automatic Instagram updates
