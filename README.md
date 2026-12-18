@@ -16,7 +16,7 @@ The archive records are in `data/events-2026.js`. Event images are in `images/ev
 ## Update people and contacts
 
 - Board and member details are at the top of `script.js`. Each profile shows phone, email and Instagram, with clickable icons for real details. Empty fields display the requested `970******` and `contactgmail@gmail.com` placeholders and cannot be clicked. Board photos are `images/bod/<image>.jpg`.
-- The family clubs and leaders are in the `id="family"` section of `index.html`. Uploaded portraits for Rabin Dhakal, Pankaj Rimal and Anusha Sapkota are in `images/Family/`; leaders without portraits use `images/bod/photo-placeholder.svg`. The Interact Club of Matribhumi Baluwatar secretary still has an editable placeholder. Other missing contacts are displayed as placeholders.
+- The family clubs and leaders are in the `id="family"` section of `index.html`. The sponsoring Rotary leaders use larger portrait cards. Uploaded portraits for Rabin Dhakal, Pankaj Rimal and Anusha Sapkota are in `images/Family/`; leaders without portraits use `images/bod/photo-placeholder.svg`. Pankaj and Anusha's phone and email links are filled in. The Interact Club of Matribhumi Baluwatar secretary still has an editable placeholder. Other missing contacts are displayed as placeholders. The About photo is `images/gallery/family.jpg`.
 - The club social URLs are in the contact section and all page footers. `Email us to join` opens a prefilled Gmail draft; the visitor chooses whether to send it.
 
 ## Optional automatic Instagram updates
