@@ -1,0 +1,34 @@
+# Rotaract Club of Matribhumi Baluwatar website
+
+Open `index.html` for a local preview. Deploy this folder as the root of a Vercel project with Framework Preset **Other** and no build command. The site works without an Instagram token.
+
+## Pages and content
+
+- `index.html`: club introduction, RY 2026–27 theme, work, family, joining and contact.
+- `events.html`: 18 curated club activities posted from **1 July 2026** onward, with local images, search, category filters and links to the original Instagram posts. The date shown is the post date, which may differ from the event date. Birthday and greeting posts are excluded. The archive remains visible if Meta access expires.
+- `members.html`: Board of Directors, followed by regular members.
+- `projects.html`: redirects older bookmarks to Events.
+
+The archive records are in `data/events-2026.js`. Event images are in `images/events/2026/`. To add or correct an event, edit its title, category, summary, post date, permalink and image path in that data file. Categories currently used are Service, Learning, Fellowship, Culture and Leadership. The event count badge in `events.html` and the homepage event link should be updated if the archive count changes.
+
+## Update people and contacts
+
+- Board and member details are at the top of `script.js`. Each profile shows phone, email and Instagram, with clickable icons for real details. Empty fields display the requested `970******` and `contactgmail@gmail.com` placeholders and cannot be clicked. Board photos are `images/bod/<image>.jpg`.
+- The family clubs and leaders are in the `id="family"` section of `index.html`. The Interact Club of Matribhumi Baluwatar secretary still has an editable placeholder. Other missing contacts are displayed as placeholders.
+- The club social URLs are in the contact section and all page footers. `Email us to join` opens a prefilled Gmail draft; the visitor chooses whether to send it.
+
+## Optional automatic Instagram updates
+
+The site contains a Vercel Function in `api/events.js`. Once configured, it can show newer posts above the saved 2026 archive. The function reads recent Instagram media, excludes birthday posts, and returns likely events. Add `#RACMBEvent` to future event captions to improve detection. The site does not need this function for the 2026 archive.
+
+The Meta app **RACMB Website** (app ID `3872088279612524`) is linked to the club's business portfolio. Its Facebook Login route was tested with only `instagram_basic`, `pages_show_list` and `pages_read_engagement` permissions for the club Page (`865517389972680`) and Instagram account (`17841477412924541`). A tested Page token was short lived. Meta prompted for the account password when extending it. The account owner must complete that password step; no token is stored in this website.
+
+When a durable read token is available:
+
+1. Import this folder into Vercel. Choose **Framework Preset: Other**, set the root to this folder, and leave build and output settings empty.
+2. In Vercel **Project → Settings → Environment Variables**, add `INSTAGRAM_ACCESS_TOKEN` as a secret for Production. The Instagram account ID is already the default in `api/events.js`; `INSTAGRAM_USER_ID` is optional if that account changes. Redeploy.
+3. Open `/api/events` on the deployed site and check for an `events` array. Open `events.html` to see newer posts alongside the saved archive. If the token expires, renew it in Vercel.
+
+Never paste the token into HTML, JavaScript served to visitors, a commit or a chat message. The function sends it only to Meta from the server. The optional feed is cached for one hour.
+
+The site does not collect visitor data or send messages. Animations follow the visitor's reduced motion setting.

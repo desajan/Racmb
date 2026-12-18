@@ -1,233 +1,331 @@
-const BOD = [
-  {name:"Rtr. Sajwal Chaulagain",      role:"President"},
-  {name:"Rtr. Bhupendra Pratap Singh", role:"Immediate Past President"},
-  {name:"Rtr. Sagar Khanal",           role:"Vice President / The Rotary Foundation Chair"},
-  {name:"Rtr. Prishma Dahal",          role:"Secretary"},
-  {name:"Rtr. Aahana Shah",            role:"Joint Secretary"},
-  {name:"Rtr. Ayusha Panta",           role:"Treasurer"},
-  {name:"Rtr. Bipashna Shah",          role:"Professional Development Chair"},
-  {name:"Rtr. Anjani Guragain",        role:"Public Image Chair"},
-  {name:"Rtr. Priyank Buddha",         role:"International Avenue Chair"},
-  {name:"Rtr. Sauryash Rana",          role:"Club Administration Chair"},
-  {name:"Rtr. Sital Pandit",           role:"Club Administration Officer"},
-  {name:"Rtr. Marmen Dolma Lama",      role:"Interact Coordinator / Young Leader Contact"},
-  {name:"Rtr. Pranab Yadav",           role:"Fellowship Chair"},
-  {name:"Rtr. Shreya Gupta",           role:"Sergeant At Arms"}
+const board = [
+  { name: 'Rtr. Sajwal Chaulagain', role: 'President', image: 'sajwal-chaulagain', email: 'de.sajwal@gmail.com', phone: '9843128207', instagram: 'https://www.instagram.com/de.sajan/' },
+  { name: 'Rtr. Bhupendra Pratap Singh', role: 'Immediate Past President', image: 'bhupendra-pratap-singh', email: 'bhupendrapratapsingh767@gmail.com', phone: '9863900917', instagram: 'https://www.instagram.com/rtrbhupendrapratapsingh/' },
+  { name: 'Rtr. Sagar Khanal', role: 'Vice President / The Rotary Foundation Chair', image: 'sagar-khanal', email: 'sagarkhanal0308@gmail.com', phone: '9766276907', instagram: 'https://www.instagram.com/sagarkhanal02/' },
+  { name: 'Rtr. Prishma Dahal', role: 'Secretary', image: 'prishma-dahal', email: 'prishmadahal42@gmail.com', phone: '9762883484', instagram: 'https://www.instagram.com/prishma_dahal/' },
+  { name: 'Rtr. Aahana Shah', role: 'Joint Secretary', image: 'aahana-shah', email: 'aahanashah08@gmail.com', phone: '9705312494', instagram: 'https://www.instagram.com/___aahana09/' },
+  { name: 'Rtr. Ayusha Panta', role: 'Treasurer', image: 'ayusha-panta', email: 'aayushapant@gmail.com', phone: '9861288185', instagram: 'https://www.instagram.com/ayusshahaha/' },
+  { name: 'Rtr. Bipashna Shah', role: 'Professional Development Chair', image: 'bipashna-shah', email: 'bipashanashah0@gmail.com', phone: '9806373559', instagram: 'https://www.instagram.com/bipashana_shah/' },
+  { name: 'Rtr. Anjani Guragain', role: 'Public Image Chair', image: 'anjani-guragain', email: 'guragainanjani01@gmail.com', phone: '9828110515', instagram: 'https://www.instagram.com/____anjaniiiii/' },
+  { name: 'Rtr. Priyank Buddha', role: 'International Avenue Chair', image: 'priyank-buddha', email: 'priyankjungchhetri@gmail.com', phone: '9865948936', instagram: 'https://www.instagram.com/pr_yan.k/' },
+  { name: 'Rtr. Sauryash Rana', role: 'Club Administration Chair', image: 'sauryash-rana', email: 'ranasauryash.prs@gmail.com', phone: '9848995065', instagram: 'https://www.instagram.com/sauryashrana/' },
+  { name: 'Rtr. Sital Kumari Pandit', role: 'Club Administration Officer', image: 'sital-pandit', email: 'sitalpandit08@gmail.com', phone: '9764208977', instagram: 'https://www.instagram.com/_sitalpandit/' },
+  { name: 'Rtr. Marmen Dolma Lama', role: 'Interact Coordinator / Young Leader Contact', image: 'marmen-dolma-lama', email: 'lamadmarmen@gmail.com', phone: '9761662060', instagram: 'https://www.instagram.com/marmend0lma/' },
+  { name: 'Rtr. Pranab Yadav', role: 'Fellowship Chair', image: 'pranab-yadav', email: 'itspranav340@gmail.com', phone: '9800898443', instagram: 'https://www.instagram.com/u.pranab__7_/' },
+  { name: 'Rtr. Shreya Gupta', role: 'Sergeant at Arms', image: 'shreya-gupta', email: 'gshreyagupta0231@gmail.com', phone: '9806869106', instagram: 'https://www.instagram.com/itshreyaa3/' }
 ];
 
-function slugify(name){
-  return name
-    .replace(/^Rtr\.\s*/i, '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
+// Regular club members from the supplied website details. Add photos or edit contacts here.
+const members = [
+  { name: 'Rtr. Katrin Fung Limbu', role: 'Member', image: '', email: 'fungkatyibo@gmail.com', phone: '9705151886', instagram: '' },
+  { name: 'Rtr. Rajat Bhatta', role: 'Member', image: '', email: 'bhattarajat10@gmail.com', phone: '9863243798', instagram: 'https://www.instagram.com/_rajat_bhatta_/' },
+  { name: 'Rtr. Mahesh Subedi', role: 'Member', image: '', email: 'maheshsubedi2019@gmail.com', phone: '9762410147', instagram: 'https://www.instagram.com/i_am_lefty147/' },
+  { name: 'Rtr. Aayush Manandhar', role: 'Member', image: '', email: 'ayushmanandhar94@gmail.com', phone: '9861611485', instagram: 'https://www.instagram.com/lolxdyesusername24/' },
+  { name: 'Rtr. Nishant Timalsina', role: 'Member', image: '', email: '', phone: '', instagram: 'https://www.instagram.com/nishaant.3717/' },
+  { name: 'Rtr. Sikshya Paudel', role: 'Member', image: '', email: 'sikshyapaudel58@gmail.com', phone: '9766814888', instagram: 'https://www.instagram.com/shya.inshade/' },
+  { name: 'Rtr. Pralon Basnet', role: 'Member', image: '', email: '', phone: '', instagram: 'https://www.instagram.com/pralon.basnet/' },
+  { name: 'Rtr. Aadesh Raj Panthee', role: 'Member', image: '', email: 'aadeshrajpanthee@gmail.com', phone: '9766796632', instagram: 'https://www.instagram.com/aaadeshh.p/' }
+];
+
+const memberIcons = {
+  email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.8v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.2 4.2 2 2 0 0 1 4.2 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L7.3 9.9a16 16 0 0 0 6.8 6.8l1.7-1.7a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.7 2Z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/></svg>'
+};
+
+function gmailComposeUrl(to, subject, body = '') {
+  const params = [['view', 'cm'], ['fs', '1'], ['to', to], ['su', subject], ['body', body]];
+  return `https://mail.google.com/mail/?${params.map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&')}`;
 }
 
-const personIcon = `<svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="36" r="18"/><path d="M20 88c4-22 20-32 30-32s26 10 30 32z"/></svg>`;
+function memberLink(member, kind) {
+  const value = (member[kind] || '').trim();
+  if (kind === 'email' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    return gmailComposeUrl(value, `Message for ${member.name}`);
+  }
+  if (kind === 'phone') {
+    const number = value.replace(/[\s().-]/g, '');
+    if (/^\+?\d{7,15}$/.test(number)) return `tel:${number}`;
+  }
+  if (kind === 'instagram') {
+    const linkMatch = value.match(/^https?:\/\/(?:www\.)?instagram\.com\/([A-Za-z0-9._]+)\/?(?:\?.*)?$/i);
+    const handle = linkMatch ? linkMatch[1] : value.replace(/^@/, '');
+    if (/^[A-Za-z0-9._]+$/.test(handle)) return `https://www.instagram.com/${handle}/`;
+  }
+  return null;
+}
 
+function createMemberAction(member, kind) {
+  const url = memberLink(member, kind);
+  const action = document.createElement(url ? 'a' : 'span');
+  action.className = `member-action${url ? '' : ' unavailable'}`;
+  action.innerHTML = memberIcons[kind];
+  action.setAttribute('aria-label', url ? `${kind} for ${member.name}` : `${kind} for ${member.name} coming soon`);
+  action.title = url ? `${kind} ${member.name}` : `${kind} coming soon`;
+  if (url) {
+    action.href = url;
+    if (kind !== 'phone') {
+      action.target = '_blank';
+      action.rel = 'noopener noreferrer';
+    }
+  }
+  return action;
+}
 
-const GALLERY = [
-  { src: "images/gallery/1st Club Assembly.jpg", cat: "Meetings", caption: "1st Club Assembly" },
-  { src: "images/gallery/family.jpg", cat: "Fellowship", caption: "Family Gathering" },
-  { src: "images/gallery/IMG_2917.HEIC", cat: "Events", caption: "Club Event" },
-  { src: "images/gallery/1st Club Assembly.jpg", cat: "Events", caption: "Leadership Session" },
-  { src: "images/gallery/family.jpg", cat: "Community Service", caption: "Community Outreach" },
-  { src: "images/gallery/IMG_2917.HEIC", cat: "Projects", caption: "Project Day" }
-];
+function createContactDetail(member, kind, label) {
+  const row = document.createElement('div');
+  row.className = `member-detail member-detail-${kind}`;
+  const heading = document.createElement('span');
+  heading.textContent = label;
+  const url = memberLink(member, kind);
+  const value = document.createElement(url ? 'a' : 'span');
+  const raw = (member[kind] || '').trim();
+  value.textContent = url
+    ? (kind === 'instagram' ? '@' + url.split('/').filter(Boolean).pop() : raw)
+    : (kind === 'email' ? 'contactgmail@gmail.com' : kind === 'phone' ? '970******' : 'To be added');
+  if (url) {
+    value.href = url;
+    if (kind !== 'phone') {
+      value.target = '_blank';
+      value.rel = 'noopener noreferrer';
+    }
+  } else {
+    value.className = 'detail-pending';
+  }
+  row.append(heading, value);
+  return row;
+}
 
+function createPersonCard(member) {
+  const card = document.createElement('article');
+  card.className = 'board-card';
+  const photo = document.createElement('div');
+  photo.className = 'board-photo';
+  if (member.image) {
+    const image = document.createElement('img');
+    image.src = 'images/bod/' + member.image + '.jpg';
+    image.alt = member.name;
+    image.loading = 'lazy';
+    image.width = 600;
+    image.height = 750;
+    photo.append(image);
+  } else {
+    photo.classList.add('photo-placeholder');
+    const placeholder = document.createElement('img');
+    placeholder.src = 'images/bod/photo-placeholder.svg';
+    placeholder.alt = '';
+    photo.append(placeholder);
+    const initials = document.createElement('span');
+    initials.textContent = member.name.replace(/^Rtr\.\s*/, '').split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+    initials.setAttribute('aria-hidden', 'true');
+    photo.append(initials);
+  }
+  const info = document.createElement('div');
+  info.className = 'board-info';
+  const name = document.createElement('h3');
+  name.textContent = member.name;
+  const role = document.createElement('p');
+  role.textContent = member.role || 'Member';
+  const details = document.createElement('div');
+  details.className = 'member-details';
+  details.append(
+    createContactDetail(member, 'phone', 'Phone'),
+    createContactDetail(member, 'email', 'Email'),
+    createContactDetail(member, 'instagram', 'Instagram')
+  );
+  const actions = document.createElement('div');
+  actions.className = 'member-actions';
+  actions.setAttribute('aria-label', 'Contact options for ' + member.name);
+  for (const kind of ['email', 'phone', 'instagram']) actions.append(createMemberAction(member, kind));
+  info.append(name, role, details, actions);
+  card.append(photo, info);
+  return card;
+}
 
-const bodGrid = document.getElementById('bodGrid');
-BOD.forEach(member=>{
-  const imgSrc = `images/bod/${slugify(member.name)}.png`;
-  const card = document.createElement('div');
-  card.className = 'bod-card reveal';
-  card.innerHTML = `
-    <div class="bod-photo"><img src="${imgSrc}" alt="${member.name}" loading="lazy"></div>
-    <div class="bod-info">
-      <b>${member.name}</b>
-      <small>${member.role}</small>
-    </div>`;
-  const img = card.querySelector('.bod-photo img');
-  img.addEventListener('error', ()=>{
-    img.closest('.bod-photo').innerHTML = personIcon;
+const boardGrid = document.querySelector('#board-grid');
+if (boardGrid) board.forEach(person => boardGrid.append(createPersonCard(person)));
+
+const membersGrid = document.querySelector('#members-grid');
+if (membersGrid && members.length) {
+  membersGrid.hidden = false;
+  document.querySelector('#members-empty')?.remove();
+  members.forEach(person => membersGrid.append(createPersonCard(person)));
+}
+
+const menuButton = document.querySelector('.menu-toggle');
+const mobileMenu = document.querySelector('#mobile-menu');
+if (menuButton && mobileMenu) {
+  const closeMenu = () => {
+    mobileMenu.hidden = true;
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open menu');
+  };
+  menuButton.addEventListener('click', () => {
+    const shouldOpen = mobileMenu.hidden;
+    mobileMenu.hidden = !shouldOpen;
+    menuButton.setAttribute('aria-expanded', String(shouldOpen));
+    menuButton.setAttribute('aria-label', shouldOpen ? 'Close menu' : 'Open menu');
   });
-  bodGrid.appendChild(card);
-});
-
-const MEMBERS = [
-  'Member One',
-  'Member Two',
-  'Member Three',
-  'Member Four',
-  'Member Five',
-  'Member Six',
-  'Member Seven',
-  'Member Eight'
-];
-
-const memberGrid = document.getElementById('memberGrid');
-MEMBERS.forEach((memberName, index)=>{
-  const card = document.createElement('div');
-  const imgSrc = `images/members/${slugify(memberName)}.jpg`;
-  card.className = 'member-card reveal';
-  card.innerHTML = `
-    <div class="member-photo"><img src="${imgSrc}" alt="${memberName}" loading="lazy"></div>
-    <div class="member-info">
-      <b>${memberName}</b>
-      <small>Member</small>
-    </div>`;
-
-  const img = card.querySelector('.member-photo img');
-  img.addEventListener('error', ()=>{
-    img.closest('.member-photo').innerHTML = personIcon;
+  mobileMenu.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
   });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenu();
+  });
+}
 
-  memberGrid.appendChild(card);
-});
+const year = document.querySelector('#current-year');
+if (year) year.textContent = String(new Date().getFullYear());
 
+const joinGmail = document.querySelector('#join-gmail');
+if (joinGmail) {
+  joinGmail.href = gmailComposeUrl(
+    'rac.matribhumi@gmail.com',
+    'Interested in joining RACMB',
+    'Hello RACMB team,\n\nI am interested in joining the Rotaract Club of Matribhumi Baluwatar. Please share the membership details and upcoming opportunities.\n\nMy name: \nMy phone number: \n\nThank you.'
+  );
+}
 
-const galleryGrid = document.getElementById('galleryGrid');
-let currentGalleryIndex = 0;
-let filteredGallery = GALLERY;
+let revealObserver;
+const instagramEventGrid = document.querySelector('#instagram-event-grid');
+if (instagramEventGrid) {
+  const archive = Array.isArray(window.RACMB_EVENTS_2026) ? window.RACMB_EVENTS_2026 : [];
+  const newestArchivedPost = Math.max(...archive.map(event => Date.parse(event.postedAt)).filter(Number.isFinite), Date.parse('2026-07-01T00:00:00+05:45') - 1);
+  let live = [];
+  let category = 'All';
+  let query = '';
+  let visibleCount = 9;
+  const status = document.querySelector('#archive-status');
+  const more = document.querySelector('#archive-more');
+  const filters = document.querySelectorAll('.archive-filter');
+  const search = document.querySelector('#event-search');
 
-function renderGallery(filter){
-  galleryGrid.innerHTML = '';
-
-  if(GALLERY.length === 0){
-    galleryGrid.innerHTML = `
-      <div class="empty-state reveal in" style="grid-column:1/-1;">
-        <span class="triad">
-          <svg viewBox="0 0 100 100" width="52" height="52" aria-hidden="true">
-            <circle cx="50" cy="30" r="24" fill="#0B1F3A"/>
-            <circle cx="30" cy="66" r="24" fill="#E8467D"/>
-            <circle cx="70" cy="66" r="24" fill="#4A6FA5"/>
-          </svg>
-        </span>
-        <h3>No photos yet</h3>
-        <p>LOADING.......</p>
-      </div>`;
-    return;
+  function renderArchive() {
+    const all = [...live, ...archive];
+    const matched = all.filter(event => {
+      const inCategory = category === 'All' || event.category === category;
+      const inSearch = !query || `${event.title} ${event.summary || event.description || ''}`.toLocaleLowerCase().includes(query);
+      return inCategory && inSearch;
+    });
+    const showing = matched.slice(0, visibleCount);
+    instagramEventGrid.replaceChildren(...showing.map(createInstagramEventCard));
+    if (!matched.length) {
+      const empty = document.createElement('p');
+      empty.className = 'event-empty';
+      empty.textContent = 'No events match that search. Try another word or category.';
+      instagramEventGrid.append(empty);
+    }
+    status.textContent = `Showing ${showing.length} of ${matched.length} ${matched.length === 1 ? 'event' : 'events'}`;
+    more.hidden = showing.length >= matched.length;
+    observeReveals(instagramEventGrid);
   }
 
-  filteredGallery = GALLERY.filter(g => filter==='all' || g.cat===filter);
-  filteredGallery.forEach((g,i)=>{
-    const item = document.createElement('div');
-    item.className = 'gallery-item reveal in';
-    item.innerHTML = `
-      <div class="gallery-thumb">
-        <img class="ph" src="${g.src}" alt="${g.caption || g.cat}" loading="lazy">
-      </div>
-      <div class="gallery-meta">
-        <span>${g.caption || g.cat}</span>
-      </div>
-    `;
-
-    const img = item.querySelector('.ph');
-    img.addEventListener('error', ()=> {
-      img.parentElement.innerHTML = `<div class="gallery-placeholder">${g.caption || g.cat}</div>`;
+  filters.forEach(filter => filter.addEventListener('click', () => {
+    category = filter.dataset.category;
+    visibleCount = 9;
+    filters.forEach(button => {
+      const active = button === filter;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
     });
-
-    item.addEventListener('click', ()=> openLightbox(i));
-    galleryGrid.appendChild(item);
+    renderArchive();
+  }));
+  search?.addEventListener('input', () => {
+    query = search.value.trim().toLocaleLowerCase();
+    visibleCount = 9;
+    renderArchive();
   });
-}
-renderGallery('all');
-
-document.getElementById('galleryFilterRow').addEventListener('click', e=>{
-  if(!e.target.classList.contains('filter-btn')) return;
-  document.querySelectorAll('#galleryFilterRow .filter-btn').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');
-  renderGallery(e.target.dataset.gfilter);
-});
-
-const galleryLightbox = document.getElementById('galleryLightbox');
-function openLightbox(i){
-  currentGalleryIndex = i;
-  updateLightbox();
-  galleryLightbox.classList.add('open');
-}
-function updateLightbox(){
-  const g = filteredGallery[currentGalleryIndex];
-  if(!g) return;
-  document.getElementById('galleryBox').innerHTML = `<img src="${g.src}" alt="${g.caption || g.cat}" style="width:100%;height:100%;object-fit:contain;">`;
-  document.getElementById('galleryCap').textContent = `${g.caption ? g.caption + ' — ' : ''}${g.cat}`;
-}
-document.getElementById('galleryClose').addEventListener('click', ()=> galleryLightbox.classList.remove('open'));
-galleryLightbox.addEventListener('click', e=>{ if(e.target===galleryLightbox) galleryLightbox.classList.remove('open'); });
-document.getElementById('galleryNext').addEventListener('click', ()=>{
-  currentGalleryIndex = (currentGalleryIndex+1) % filteredGallery.length;
-  updateLightbox();
-});
-document.getElementById('galleryPrev').addEventListener('click', ()=>{
-  currentGalleryIndex = (currentGalleryIndex-1+filteredGallery.length) % filteredGallery.length;
-  updateLightbox();
-});
-
-/* ============================================================
-   HEADER SCROLL / MOBILE MENU
-   ============================================================ */
-const header = document.getElementById('site-header');
-window.addEventListener('scroll', ()=>{
-  header.classList.toggle('scrolled', window.scrollY > 40);
-});
-
-const mobilePanel = document.getElementById('mobilePanel');
-document.getElementById('hamburgerBtn').addEventListener('click', ()=> mobilePanel.classList.add('open'));
-document.getElementById('closeMobBtn').addEventListener('click', ()=> mobilePanel.classList.remove('open'));
-mobilePanel.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> mobilePanel.classList.remove('open')));
-
-/* ============================================================
-   REVEAL ON SCROLL
-   ============================================================ */
-const revealEls = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+  more?.addEventListener('click', () => {
+    visibleCount += 9;
+    renderArchive();
   });
-},{threshold:0.12});
-revealEls.forEach(el=> io.observe(el));
+  renderArchive();
 
-/* ============================================================
-   COUNTER ANIMATION FOR STATS
-   ============================================================ */
-document.querySelectorAll('.stat-num[data-count]').forEach(el=>{
-  const target = parseInt(el.dataset.count,10);
-  let started = false;
-  const obs = new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting && !started){
-        started = true;
-        let cur = 0;
-        const step = Math.max(1, Math.round(target/40));
-        const tick = ()=>{
-          cur += step;
-          if(cur >= target){ el.textContent = target; return; }
-          el.textContent = cur;
-          requestAnimationFrame(tick);
-        };
-        tick();
-        obs.unobserve(el);
-      }
+  // The 2026 archive is local and permanent. Later posts can appear automatically
+  // when a Vercel token is configured; older API results never replace the archive.
+  if (location.protocol !== 'file:') {
+    fetch('/api/events', { headers: { Accept: 'application/json' } })
+      .then(response => response.ok ? response.json() : null)
+      .then(payload => {
+        if (!Array.isArray(payload?.events)) return;
+        live = payload.events.filter(event => event.postedAt && Date.parse(event.postedAt) > newestArchivedPost);
+        renderArchive();
+      })
+      .catch(() => {});
+  }
+}
+
+function createInstagramEventCard(event) {
+  const card = document.createElement('article');
+  card.className = 'event-card reveal-item';
+  let visual;
+  const image = typeof event.image === 'string' ? event.image : '';
+  if (/^(?:images\/events\/2026\/|https:\/\/)/.test(image)) {
+    visual = document.createElement('img');
+    visual.className = 'event-photo';
+    visual.src = image;
+    visual.alt = `Club post for ${event.title || 'event'}`;
+    visual.loading = 'lazy';
+    if (image.startsWith('https://')) visual.referrerPolicy = 'no-referrer';
+    visual.addEventListener('error', () => visual.replaceWith(createEventPlaceholder()));
+  } else {
+    visual = createEventPlaceholder();
+  }
+  const body = document.createElement('div');
+  body.className = 'event-body';
+  const category = document.createElement('span');
+  category.className = 'event-category';
+  const date = event.postedAt ? new Date(event.postedAt) : null;
+  const shared = date && !Number.isNaN(date.getTime())
+    ? new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'Asia/Kathmandu' }).format(date)
+    : '';
+  category.textContent = `${event.category || 'Club event'}${shared ? ' · Shared ' + shared : ''}`;
+  const title = document.createElement('h3');
+  title.textContent = event.title || 'Club event';
+  const description = document.createElement('p');
+  description.textContent = event.summary || event.description || 'See the club post for details.';
+  const link = document.createElement('a');
+  link.className = 'text-link';
+  const permalink = typeof event.permalink === 'string' ? event.permalink : '';
+  link.href = /^https:\/\/(?:www\.)?instagram\.com\//i.test(permalink)
+    ? permalink : 'https://www.instagram.com/rac.matribhumibaluwatar/';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'View club post ↗';
+  body.append(category, title, description, link);
+  card.append(visual, body);
+  return card;
+}
+
+function observeReveals(scope = document) {
+  const items = scope.querySelectorAll('.reveal-item:not(.reveal-ready)');
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  revealObserver ||= new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
     });
-  },{threshold:0.5});
-  obs.observe(el);
-});
-document.querySelectorAll('.stat-num[data-static]').forEach(el=>{
-  el.textContent = el.dataset.static;
-});
-
-/* ============================================================
-   FORMS (client-side only — no backend wired up)
-   ============================================================ */
-function wireForm(formId, successId){
-  const form = document.getElementById(formId);
-  const success = document.getElementById(successId);
-  form.addEventListener('submit', e=>{
-    e.preventDefault();
-    form.style.display = 'none';
-    success.classList.add('show');
+  }, { threshold: .08, rootMargin: '0px 0px 30px 0px' });
+  items.forEach((item, index) => {
+    item.classList.add('reveal-ready');
+    item.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 60}ms`);
+    revealObserver.observe(item);
   });
 }
-wireForm('joinForm','joinSuccess');
-wireForm('contactForm','contactSuccess');
+document.querySelectorAll('.section-heading, .about-content, .theme-layout, .work-card, .people-preview-copy, .family-card, .join-copy, .contact-copy, .moment-card, .board-card, .page-hero .container').forEach(item => item.classList.add('reveal-item'));
+observeReveals();
+
+function createEventPlaceholder() {
+  const visual = document.createElement('div');
+  visual.className = 'event-visual event-visual-service';
+  const mark = document.createElement('span');
+  mark.className = 'event-visual-mark';
+  mark.setAttribute('aria-hidden', 'true');
+  mark.textContent = '↗';
+  const message = document.createElement('span');
+  message.textContent = 'See photo on Instagram';
+  visual.append(mark, message);
+  return visual;
+}
