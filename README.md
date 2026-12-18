@@ -9,7 +9,7 @@ Open `index.html` for a local preview. Deploy this folder as the root of a Verce
 - `members.html`: Board of Directors, followed by regular members.
 - `projects.html`: redirects older bookmarks to Events.
 
-The landing page uses the standalone club logo with a photo-free animated hero. Its logo, background orbits and section reveals are styled in `style.css`; visitors who request reduced motion see a static version. The separate presidential theme artwork was removed from the site. `images/logo/logo.png` supplies the header, hero and theme-section logo.
+The landing page uses `images/logo/clublogo.png` in the header and hero. The theme section uses `images/logo/thematiclogo.png` with a gentle floating animation. The header logo, background orbit and section reveals are styled in `style.css`; visitors who request reduced motion see a static version. The hero cycles through Rotary's seven areas of focus. Edit their names in the `focusAreas` list in `script.js`; the Previous and Next buttons always work, even when motion is reduced.
 
 The archive records are in `data/events-2026.js`. Event images are in `images/events/2026/`. To add or correct an event, edit its title, category, summary, post date, permalink and image path in that data file. Categories currently used are Service, Learning, Fellowship, Culture and Leadership. The event count badge in `events.html` and the homepage event link should be updated if the archive count changes.
 

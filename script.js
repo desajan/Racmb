@@ -183,6 +183,53 @@ if (menuButton && mobileMenu) {
 const year = document.querySelector('#current-year');
 if (year) year.textContent = String(new Date().getFullYear());
 
+const focusAreas = [
+  'Water and Sanitation',
+  'Economic and Community Development',
+  'Maternal and Child Health',
+  'Supporting the Environment',
+  'Basic Education and Literacy',
+  'Disease Prevention and Treatment',
+  'Peace and Conflict Prevention / Resolution'
+];
+const focusCarousel = document.querySelector('#focus-carousel');
+if (focusCarousel) {
+  const number = document.querySelector('#focus-number');
+  const title = document.querySelector('#focus-title');
+  const progress = document.querySelector('#focus-progress');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+  let transition;
+  let timer;
+  const show = () => {
+    const label = String(current + 1).padStart(2, '0');
+    number.textContent = label;
+    title.textContent = focusAreas[current];
+    progress.textContent = `${label} / 07`;
+    focusCarousel.classList.remove('is-switching');
+  };
+  const move = step => {
+    current = (current + step + focusAreas.length) % focusAreas.length;
+    window.clearTimeout(transition);
+    if (reducedMotion) { show(); return; }
+    focusCarousel.classList.add('is-switching');
+    transition = window.setTimeout(show, 220);
+  };
+  const pause = () => window.clearInterval(timer);
+  const play = () => {
+    pause();
+    if (!reducedMotion && !document.hidden) timer = window.setInterval(() => move(1), 4200);
+  };
+  document.querySelector('#focus-prev')?.addEventListener('click', () => move(-1));
+  document.querySelector('#focus-next')?.addEventListener('click', () => move(1));
+  focusCarousel.addEventListener('mouseenter', pause);
+  focusCarousel.addEventListener('mouseleave', play);
+  focusCarousel.addEventListener('focusin', pause);
+  focusCarousel.addEventListener('focusout', event => { if (!focusCarousel.contains(event.relatedTarget)) play(); });
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : play());
+  play();
+}
+
 const joinGmail = document.querySelector('#join-gmail');
 if (joinGmail) {
   joinGmail.href = gmailComposeUrl(
