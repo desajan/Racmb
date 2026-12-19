@@ -47,6 +47,45 @@ const members = [
   { name: 'Rtr. Aadesh Raj Panthee', role: 'Member', image: '', email: 'aadeshrajpanthee@gmail.com', phone: '9766796632', instagram: 'https://www.instagram.com/aaadeshh.p/' }
 ];
 
+// Leaders in the Matribhumi Baluwatar family. Add the remaining contacts here.
+const familyClubs = [
+  {
+    name: 'Rotary Club of Matribhumi Baluwatar', type: 'Sponsoring club', parent: true,
+    leaders: [
+      { name: 'Rtn. CA. Rabin Dhakal', role: 'President', imagePath: 'images/Family/rabindhakal.jpg', phone: '9851232718', email: 'rabindhakalassociates@gmail.com' },
+      { name: 'Rtn. Nirajan Dhungana', role: 'Secretary', imagePath: 'images/Family/nirajandhungana.jpeg', phone: '9851061115', email: 'dhungananimesh7@gmail.com' }
+    ]
+  },
+  {
+    name: 'Rotaract Club of Matribhumi Baluwatar', type: 'Our club', home: true,
+    leaders: [
+      { name: 'Rtr. Sajwal Chaulagain', role: 'President', imagePath: 'images/bod/sajwal-chaulagain.jpg', phone: '9843128207', email: 'de.sajwal@gmail.com' },
+      { name: 'Rtr. Prishma Dahal', role: 'Secretary', imagePath: 'images/bod/prishma-dahal.jpg', phone: '9762883484', email: 'prishmadahal42@gmail.com' }
+    ]
+  },
+  {
+    name: 'Rotaract Club of Matribhumi Baluwatar IOM', type: 'Sister club',
+    leaders: [
+      { name: 'Rtr. Pankaj Rimal', role: 'President', imagePath: 'images/Family/pankajrimal.jpeg', phone: '986-4699086', email: 'rimalpankaj2022@gmail.com' },
+      { name: 'Rtr. Anusha Sapkota', role: 'Secretary', imagePath: 'images/Family/anushasapkota.jfif', phone: '984-5078285', email: 'anushasapkota3@gmail.com' }
+    ]
+  },
+  {
+    name: 'Interact Club of Matribhumi Baluwatar', type: 'Interact club',
+    leaders: [
+      { name: 'Itr. Roshani Kumari Mahato', role: 'President', imagePath: 'images/Family/roshanikumari.jpg', phone: '986-3555211', email: 'mahatorkm21@gmail.com' },
+      { name: 'Itr. Khusi Soni', role: 'Secretary', imagePath: 'images/Family/khusisoni.jpg', phone: '', email: 'Khushisoni.np2208@gmail.com' }
+    ]
+  },
+  {
+    name: 'Interact Club of Golden Gate International College', type: 'Interact club',
+    leaders: [
+      { name: 'Itr. Bivan Chaulagain', role: 'President', imagePath: 'images/Family/bivancaulagain.jpg', phone: '', email: '' },
+      { name: 'Itr. Pratik Gupta', role: 'Secretary', imagePath: 'images/Family/pratikgupta.jpg', phone: '981-6445987', email: 'guptapratik087@gmail.com' }
+    ]
+  }
+];
+
 const memberIcons = {
   email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>',
   phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.8v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.2 4.2 2 2 0 0 1 4.2 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L7.3 9.9a16 16 0 0 0 6.8 6.8l1.7-1.7a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.7 2Z"/></svg>',
@@ -116,14 +155,14 @@ function createContactDetail(member, kind, label) {
   return row;
 }
 
-function createPersonCard(member) {
+function createPersonCard(member, { showInstagram = true, headingTag = 'h3' } = {}) {
   const card = document.createElement('article');
   card.className = 'board-card';
   const photo = document.createElement('div');
   photo.className = 'board-photo';
-  if (member.image) {
+  if (member.image || member.imagePath) {
     const image = document.createElement('img');
-    image.src = 'images/bod/' + member.image + '.jpg';
+    image.src = member.imagePath || 'images/bod/' + member.image + '.jpg';
     image.alt = member.name;
     image.loading = 'lazy';
     image.width = 600;
@@ -136,30 +175,56 @@ function createPersonCard(member) {
     placeholder.alt = '';
     photo.append(placeholder);
     const initials = document.createElement('span');
-    initials.textContent = member.name.replace(/^Rtr\.\s*/, '').split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+    initials.textContent = member.name.replace(/^(Rtr|Rtn|Itr)\.\s*/, '').split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
     initials.setAttribute('aria-hidden', 'true');
     photo.append(initials);
   }
   const info = document.createElement('div');
   info.className = 'board-info';
-  const name = document.createElement('h3');
+  const name = document.createElement(headingTag);
   name.textContent = member.name;
   const role = document.createElement('p');
   role.textContent = member.role || 'Member';
   const details = document.createElement('div');
   details.className = 'member-details';
-  details.append(
-    createContactDetail(member, 'phone', 'Phone'),
-    createContactDetail(member, 'email', 'Email'),
-    createContactDetail(member, 'instagram', 'Instagram')
-  );
+  details.append(createContactDetail(member, 'phone', 'Phone'), createContactDetail(member, 'email', 'Email'));
+  if (showInstagram) details.append(createContactDetail(member, 'instagram', 'Instagram'));
   const actions = document.createElement('div');
   actions.className = 'member-actions';
   actions.setAttribute('aria-label', 'Contact options for ' + member.name);
-  for (const kind of ['email', 'phone', 'instagram']) actions.append(createMemberAction(member, kind));
+  for (const kind of (showInstagram ? ['email', 'phone', 'instagram'] : ['email', 'phone'])) actions.append(createMemberAction(member, kind));
   info.append(name, role, details, actions);
   card.append(photo, info);
   return card;
+}
+
+function createFamilyClub(club) {
+  const card = document.createElement('article');
+  card.className = `family-card${club.parent ? ' family-parent' : ''}${club.home ? ' family-home' : ''}`;
+  const heading = document.createElement('div');
+  heading.className = 'family-club-heading';
+  const type = document.createElement('span');
+  type.className = 'family-type';
+  type.textContent = club.type;
+  const name = document.createElement('h3');
+  name.textContent = club.name;
+  heading.append(type, name);
+  const leaders = document.createElement('div');
+  leaders.className = 'family-leaders';
+  club.leaders.forEach(person => {
+    const personCard = createPersonCard(person, { showInstagram: false, headingTag: 'h4' });
+    personCard.classList.add('family-person-card');
+    leaders.append(personCard);
+  });
+  card.append(heading, leaders);
+  return card;
+}
+
+const familyParent = document.querySelector('#family-parent');
+const familyBranches = document.querySelector('#family-branches');
+if (familyParent && familyBranches) {
+  familyParent.append(createFamilyClub(familyClubs[0]));
+  familyClubs.slice(1).forEach(club => familyBranches.append(createFamilyClub(club)));
 }
 
 const boardGrid = document.querySelector('#board-grid');
@@ -340,7 +405,7 @@ function observeReveals(scope = document) {
     revealObserver.observe(item);
   });
 }
-document.querySelectorAll('.section-heading, .about-content, .theme-layout, .work-card, .people-preview-copy, .sponsor-copy, .sponsor-panel, .family-card, .join-copy, .contact-copy, .moment-card, .board-card, .page-hero .container').forEach(item => item.classList.add('reveal-item'));
+document.querySelectorAll('.section-heading, .about-content, .message-card, .theme-layout, .work-card, .people-preview-copy, .sponsor-copy, .sponsor-panel, .family-card, .join-copy, .contact-copy, .moment-card, .board-card, .page-hero .container').forEach(item => item.classList.add('reveal-item'));
 observeReveals();
 
 function createEventPlaceholder() {

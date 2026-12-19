@@ -1,6 +1,6 @@
 # Rotaract Club of Matribhumi Baluwatar website
 
-Open `index.html` for a local preview. Deploy this folder as the root of a Vercel project with Framework Preset **Other** and no build command. The site works without an Instagram token.
+Open `index.html` for a local preview. The production site is [racmb.vercel.app](https://racmb.vercel.app/), deployed from the private `desajan/Racmb` GitHub repository with Vercel Framework Preset **Other**. The saved event archive works without an Instagram token.
 
 ## Pages and content
 
@@ -16,7 +16,8 @@ The archive records are in `data/events-2026.js`. Event images are in `images/ev
 ## Update people and contacts
 
 - Board and member details are at the top of `script.js`. Each profile shows phone, email and Instagram, with clickable icons for real details. Empty fields display the requested `970******` and `contactgmail@gmail.com` placeholders and cannot be clicked. Board photos are `images/bod/<image>.jpg`.
-- The parent Rotary club introduction is in the `id="sponsor"` section of `index.html`; its summary is based on the linked District 3292 club page. The family clubs and leaders are in the `id="family"` section. The sponsoring Rotary leaders use larger portrait cards. Uploaded portraits for Rabin Dhakal, Nirajan Dhungana, Pankaj Rimal and Anusha Sapkota are in `images/Family/`; leaders without portraits use `images/bod/photo-placeholder.svg`. The Rotary president and secretary, plus Pankaj and Anusha, have clickable phone and email links. The Interact Club of Matribhumi Baluwatar secretary still has an editable placeholder. Other missing contacts are displayed as placeholders. The About photo is `images/gallery/family.jpg`.
+- The parent Rotary club introduction is in the `id="sponsor"` section of `index.html`; its summary is based on the linked District 3292 club page. The family clubs and leaders are in `familyClubs` near the top of `script.js`, and use the same portrait cards as the Board of Directors. Family portraits are in `images/Family/`; the About photo is `images/gallery/family.jpg`. Add Bivan's phone and email and Khusi's phone to `familyClubs` when available; empty contacts show the requested placeholders. Family cards omit Instagram until those handles are provided.
+- The President, Charter President and Charter Secretary messages are in the `id="messages"` section of `index.html`. The President message is a draft prepared for RY 2026–27; edit it there before publishing a revised version if needed.
 - The club social URLs are in the contact section and all page footers. `Email us to join` opens a prefilled Gmail draft; the visitor chooses whether to send it.
 
 ## Optional automatic Instagram updates
@@ -27,9 +28,8 @@ The Meta app **RACMB Website** (app ID `3872088279612524`) is linked to the club
 
 When a durable read token is available:
 
-1. Import this folder into Vercel. Choose **Framework Preset: Other**, set the root to this folder, and leave build and output settings empty.
-2. In Vercel **Project → Settings → Environment Variables**, add `INSTAGRAM_ACCESS_TOKEN` as a secret for Production. The Instagram account ID is already the default in `api/events.js`; `INSTAGRAM_USER_ID` is optional if that account changes. Redeploy.
-3. Open `/api/events` on the deployed site and check for an `events` array. Open `events.html` to see newer posts alongside the saved archive. If the token expires, renew it in Vercel.
+1. In the existing Vercel project **racmb → Settings → Environment Variables**, add `INSTAGRAM_ACCESS_TOKEN` as a secret for Production. The Instagram account ID is already the default in `api/events.js`; `INSTAGRAM_USER_ID` is optional if that account changes. Redeploy.
+2. Open `/api/events` on the deployed site and check for an `events` array. Open `events.html` to see newer posts alongside the saved archive. If the token expires, renew it in Vercel.
 
 Never paste the token into HTML, JavaScript served to visitors, a commit or a chat message. The function sends it only to Meta from the server. The optional feed is cached for one hour.
 

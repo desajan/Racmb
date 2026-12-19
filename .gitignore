@@ -3,3 +3,5 @@ images/bod/*.png
 images/bod/president.jpg
 images/gallery/*.HEIC
 images/projects/
+# New synced JFIF originals are copied to JPG files before publishing.
+images/Family/*.jfif
