@@ -25,7 +25,7 @@ const members = [
   { name: 'Rtr. Sikshya Paudel', role: 'Member', imagePath: 'images/members/shikshya.jpeg', email: 'sikshyapaudel58@gmail.com', phone: '9766814888', instagram: 'https://www.instagram.com/shya.inshade/' },
   { name: 'Rtr. Pralon Basnet', role: 'Member', imagePath: 'images/members/pralon.jpg', photoClass: 'portrait-pralon', email: 'pralonbasnet05@gmail.com', phone: '9842474528', instagram: 'https://www.instagram.com/pralon.basnet/' },
   { name: 'Rtr. Aadesh Raj Panthee', role: 'Member', imagePath: 'images/members/Aadesh Raj Panthee.jpg', email: 'aadeshrajpanthee@gmail.com', phone: '9766796632', instagram: 'https://www.instagram.com/aaadeshh.p/' },
-  { name: 'Rtr. Ichchha Khanal', role: 'Member', imagePath: 'images/members/ichhya khanal.jpg', email: 'ichchhakhanal173@gmail.com', phone: '9767609469', instagram: '' }
+  { name: 'Rtr. Ichchha Khanal', role: 'Member', imagePath: 'images/members/ichhya khanal.jpg', email: 'ichchhakhanal173@gmail.com', phone: '9767609469', instagram: 'https://www.instagram.com/ichchhya_________/' }
 ];
 
 // Leaders in the Matribhumi Baluwatar family. Add the remaining contacts here.
