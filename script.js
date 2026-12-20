@@ -1,23 +1,3 @@
-function initWelcomeStinger() {
-  const stinger = document.getElementById('welcome-stinger');
-  if (!stinger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  stinger.hidden = false;
-  let dismissed = false;
-  const dismiss = () => {
-    if (dismissed) return;
-    dismissed = true;
-    stinger.classList.add('is-leaving');
-    window.setTimeout(() => { stinger.hidden = true; }, 650);
-    document.removeEventListener('keydown', skipOnEscape);
-  };
-  const skipOnEscape = event => { if (event.key === 'Escape') dismiss(); };
-  stinger.querySelector('.welcome-stinger-skip').addEventListener('click', dismiss);
-  document.addEventListener('keydown', skipOnEscape);
-  window.setTimeout(dismiss, 1950);
-}
-initWelcomeStinger();
-
 const board = [
   { name: 'Rtr. Sajwal Chaulagain', role: 'President', image: 'sajwal-chaulagain', email: 'de.sajwal@gmail.com', phone: '9843128207', instagram: 'https://www.instagram.com/de.sajan/' },
   { name: 'Rtr. Bhupendra Pratap Singh', role: 'Immediate Past President', image: 'bhupendra-pratap-singh', email: 'bhupendrapratapsingh767@gmail.com', phone: '9863900917', instagram: 'https://www.instagram.com/rtrbhupendrapratapsingh/' },
@@ -28,7 +8,7 @@ const board = [
   { name: 'Rtr. Bipashna Shah', role: 'Professional Development Chair', image: 'bipashna-shah', email: 'bipashanashah0@gmail.com', phone: '9806373559', instagram: 'https://www.instagram.com/bipashana_shah/' },
   { name: 'Rtr. Anjani Guragain', role: 'Public Image Chair', image: 'anjani-guragain', email: 'guragainanjani01@gmail.com', phone: '9828110515', instagram: 'https://www.instagram.com/____anjaniiiii/' },
   { name: 'Rtr. Priyank Buddha', role: 'International Avenue Chair', image: 'priyank-buddha', email: 'priyankjungchhetri@gmail.com', phone: '9865948936', instagram: 'https://www.instagram.com/pr_yan.k/' },
-  { name: 'Rtr. Sauryash Rana', role: 'Club Administration Chair', image: 'sauryash-rana', email: 'ranasauryash.prs@gmail.com', phone: '9848995065', instagram: 'https://www.instagram.com/sauryashrana/' },
+  { name: 'Rtr. Sauryash Rana', role: 'Club Administration Chair', imagePath: 'images/bod/sauryash-rana.jfif', email: 'ranasauryash.prs@gmail.com', phone: '9848995065', instagram: 'https://www.instagram.com/sauryashrana/' },
   { name: 'Rtr. Sital Kumari Pandit', role: 'Club Administration Officer', image: 'sital-pandit', email: 'sitalpandit08@gmail.com', phone: '9764208977', instagram: 'https://www.instagram.com/_sitalpandit/' },
   { name: 'Rtr. Marmen Dolma Lama', role: 'Interact Coordinator / Young Leader Contact', image: 'marmen-dolma-lama', email: 'lamadmarmen@gmail.com', phone: '9761662060', instagram: 'https://www.instagram.com/marmend0lma/' },
   { name: 'Rtr. Pranab Yadav', role: 'Fellowship Chair', image: 'pranab-yadav', email: 'itspranav340@gmail.com', phone: '9800898443', instagram: 'https://www.instagram.com/u.pranab__7_/' },
@@ -37,13 +17,13 @@ const board = [
 
 // Regular club members from the supplied website details. Add photos or edit contacts here.
 const members = [
-  { name: 'Rtr. Katrin Fung Limbu', role: 'Member', image: '', email: 'fungkatyibo@gmail.com', phone: '9705151886', instagram: '' },
-  { name: 'Rtr. Rajat Bhatta', role: 'Member', image: '', email: 'bhattarajat10@gmail.com', phone: '9863243798', instagram: 'https://www.instagram.com/_rajat_bhatta_/' },
-  { name: 'Rtr. Mahesh Subedi', role: 'Member', image: '', email: 'maheshsubedi2019@gmail.com', phone: '9762410147', instagram: 'https://www.instagram.com/i_am_lefty147/' },
-  { name: 'Rtr. Aayush Manandhar', role: 'Member', image: '', email: 'ayushmanandhar94@gmail.com', phone: '9861611485', instagram: 'https://www.instagram.com/lolxdyesusername24/' },
-  { name: 'Rtr. Nishant Timalsina', role: 'Member', image: '', email: '', phone: '', instagram: 'https://www.instagram.com/nishaant.3717/' },
-  { name: 'Rtr. Sikshya Paudel', role: 'Member', image: '', email: 'sikshyapaudel58@gmail.com', phone: '9766814888', instagram: 'https://www.instagram.com/shya.inshade/' },
-  { name: 'Rtr. Pralon Basnet', role: 'Member', image: '', email: '', phone: '', instagram: 'https://www.instagram.com/pralon.basnet/' },
+  { name: 'Rtr. Katrin Fung Limbu', role: 'Member', imagePath: 'images/members/katrin.jpg', email: 'fungkatyibo@gmail.com', phone: '9705151886', instagram: 'https://www.instagram.com/katrin_fung/' },
+  { name: 'Rtr. Rajat Bhatta', role: 'Member', imagePath: 'images/members/rajatbhatta.jpg', email: 'bhattarajat10@gmail.com', phone: '9863243798', instagram: 'https://www.instagram.com/_rajat_bhatta_/' },
+  { name: 'Rtr. Mahesh Subedi', role: 'Member', imagePath: 'images/members/mahesh.jpeg', email: 'maheshsubedi2019@gmail.com', phone: '9762410147', instagram: 'https://www.instagram.com/i_am_lefty147/' },
+  { name: 'Rtr. Aayush Manandhar', role: 'Member', imagePath: 'images/members/ayushmanadhar.jpg', email: 'ayushmanandhar94@gmail.com', phone: '9861611485', instagram: 'https://www.instagram.com/lolxdyesusername24/' },
+  { name: 'Rtr. Nishant Timalsina', role: 'Member', imagePath: 'images/members/nishant.jfif', email: 'nishanttimilsena07@gmail.com', phone: '9763443717', instagram: 'https://www.instagram.com/nishaant.3717/' },
+  { name: 'Rtr. Sikshya Paudel', role: 'Member', imagePath: 'images/members/shikshya.jpeg', email: 'sikshyapaudel58@gmail.com', phone: '9766814888', instagram: 'https://www.instagram.com/shya.inshade/' },
+  { name: 'Rtr. Pralon Basnet', role: 'Member', imagePath: 'images/members/pralon.jpg', email: 'pralonbasnet05@gmail.com', phone: '9842474528', instagram: 'https://www.instagram.com/pralon.basnet/' },
   { name: 'Rtr. Aadesh Raj Panthee', role: 'Member', image: '', email: 'aadeshrajpanthee@gmail.com', phone: '9766796632', instagram: 'https://www.instagram.com/aaadeshh.p/' }
 ];
 
@@ -74,7 +54,7 @@ const familyClubs = [
     name: 'Interact Club of Matribhumi Baluwatar', type: 'Interact club',
     leaders: [
       { name: 'Itr. Roshani Kumari Mahato', role: 'President', imagePath: 'images/Family/roshanikumari.jpg', phone: '986-3555211', email: 'mahatorkm21@gmail.com' },
-      { name: 'Itr. Khusi Soni', role: 'Secretary', imagePath: 'images/Family/khusisoni.jpg', phone: '', email: 'Khushisoni.np2208@gmail.com' }
+      { name: 'Itr. Khusi Soni', role: 'Secretary', imagePath: 'images/Family/khusisoni.jpg', phone: '+977 970-8102941', email: 'Khushisoni.np2208@gmail.com' }
     ]
   },
   {
@@ -221,11 +201,42 @@ function createFamilyClub(club) {
 }
 
 const familyParent = document.querySelector('#family-parent');
-const familyBranches = document.querySelector('#family-branches');
-if (familyParent && familyBranches) {
+const familyGrid = document.querySelector('#family-grid');
+if (familyParent && familyGrid) {
   familyParent.append(createFamilyClub(familyClubs[0]));
-  familyClubs.slice(1).forEach(club => familyBranches.append(createFamilyClub(club)));
+  familyClubs.slice(1).forEach(club => familyGrid.append(createFamilyClub(club)));
 }
+
+document.querySelectorAll('.message-card').forEach(card => {
+  const summary = card.querySelector('summary');
+  const content = card.querySelector('.message-body');
+  if (!summary || !content || typeof HTMLDialogElement === 'undefined') return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'message-dialog';
+  dialog.setAttribute('aria-label', summary.querySelector('strong')?.textContent + ' message');
+  const panel = document.createElement('div');
+  panel.className = 'message-dialog-panel';
+  const heading = document.createElement('div');
+  heading.className = 'message-dialog-head';
+  heading.append(summary.querySelector('img').cloneNode(true), summary.querySelector('.message-summary').cloneNode(true));
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'message-dialog-close';
+  close.setAttribute('aria-label', 'Close message');
+  close.textContent = '×';
+  close.addEventListener('click', () => dialog.close());
+  heading.append(close);
+  panel.append(heading, content.cloneNode(true));
+  dialog.append(panel);
+  document.body.append(dialog);
+  summary.addEventListener('click', event => {
+    event.preventDefault();
+    dialog.showModal();
+    close.focus();
+  });
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => summary.focus({ preventScroll: true }));
+});
 
 const boardGrid = document.querySelector('#board-grid');
 if (boardGrid) board.forEach(person => boardGrid.append(createPersonCard(person)));
@@ -405,7 +416,7 @@ function observeReveals(scope = document) {
     revealObserver.observe(item);
   });
 }
-document.querySelectorAll('.section-heading, .about-content, .message-card, .theme-layout, .work-card, .people-preview-copy, .sponsor-copy, .sponsor-panel, .family-card, .join-copy, .contact-copy, .moment-card, .board-card, .page-hero .container').forEach(item => item.classList.add('reveal-item'));
+document.querySelectorAll('.section-heading, .about-content, .message-card, .theme-layout, .work-card, .people-preview-copy, .sponsor-copy, .sponsor-panel, .family-card, .join-copy, .contact-copy, .moment-card, #board-grid .board-card, #members-grid .board-card, .page-hero .container').forEach(item => item.classList.add('reveal-item'));
 observeReveals();
 
 function createEventPlaceholder() {
