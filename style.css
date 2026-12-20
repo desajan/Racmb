@@ -187,6 +187,7 @@ em { font-style: normal; color: var(--accent); }
 .family-home .family-type { background: #eaf0f8; color: var(--navy); }
 .family-leaders { display: grid; gap: 9px; }
 .family-person-card .board-photo { height: 195px; }
+.family-parent .family-person-card .board-photo img { object-position: center top; transform-origin: center top; }
 .family-person-card .board-info { min-height: 0; padding: 10px; }
 .family-person-card .board-info h4 { font-size: .76rem; line-height: 1.3; }
 .family-person-card .board-info p { font-size: .64rem; }
