@@ -276,6 +276,64 @@ if (menuButton && mobileMenu) {
   });
 }
 
+const homeRoutes = new Map([
+  ['/about', ['about', 'About our Club']],
+  ['/theme', ['theme', 'Our Theme']],
+  ['/work', ['work', 'Our Work']],
+  ['/people', ['people', 'Our People']],
+  ['/sponsor', ['sponsor', 'Our Sponsoring Club']],
+  ['/messages', ['messages', 'Messages from Our Leaders']],
+  ['/family', ['family', 'Our Family']],
+  ['/join', ['join', 'Join Us']],
+  ['/contact', ['contact', 'Contact Us']]
+]);
+if (document.querySelector('#home')) {
+  const homeTitle = document.title;
+  const currentPath = () => location.pathname.replace(/\/+$/, '') || '/';
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const showHomeRoute = (path, smooth = false) => {
+    const route = homeRoutes.get(path);
+    if (!route && path !== '/') return;
+    const root = document.documentElement;
+    if (!smooth) root.style.scrollBehavior = 'auto';
+    const behavior = smooth && !reducedMotion.matches ? 'smooth' : 'auto';
+    if (route) {
+      document.getElementById(route[0])?.scrollIntoView({ behavior, block: 'start' });
+      document.title = `${route[1]} | Rotaract Club of Matribhumi Baluwatar`;
+    } else {
+      window.scrollTo({ top: 0, behavior });
+      document.title = homeTitle;
+    }
+    if (!smooth) requestAnimationFrame(() => { root.style.scrollBehavior = ''; });
+  };
+
+  const legacySection = location.hash.slice(1);
+  const legacyPath = `/${legacySection}`;
+  if (homeRoutes.has(legacyPath) && (currentPath() === '/' || currentPath() === '/index.html')) {
+    history.replaceState(null, '', `${legacyPath}${location.search}`);
+  }
+  const initialPath = currentPath();
+  if (homeRoutes.has(initialPath)) {
+    requestAnimationFrame(() => showHomeRoute(initialPath));
+    window.addEventListener('load', () => {
+      if (currentPath() === initialPath) showHomeRoute(initialPath);
+    }, { once: true });
+  }
+
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download')) return;
+    const destination = new URL(link.href);
+    const path = destination.pathname.replace(/\/+$/, '') || '/';
+    if (destination.origin !== location.origin || destination.search || destination.hash || (path !== '/' && !homeRoutes.has(path))) return;
+    event.preventDefault();
+    if (currentPath() !== path || location.hash) history.pushState(null, '', path);
+    showHomeRoute(path, true);
+  });
+  window.addEventListener('popstate', () => showHomeRoute(currentPath()));
+}
+
 const year = document.querySelector('#current-year');
 if (year) year.textContent = String(new Date().getFullYear());
 

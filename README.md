@@ -1,6 +1,6 @@
 # Rotaract Club of Matribhumi Baluwatar website
 
-Open `index.html` for a local preview. The production site is [racmb.vercel.app](https://racmb.vercel.app/), deployed from the private `desajan/Racmb` GitHub repository with Vercel Framework Preset **Other**. The saved event archive works without an Instagram token.
+Run `node preview.js` from this folder for a local preview at `http://127.0.0.1:4173/`. The production site is [racmb.vercel.app](https://racmb.vercel.app/), deployed from the private `desajan/Racmb` GitHub repository with Vercel Framework Preset **Other**. The saved event archive works without an Instagram token.
 
 ## Pages and content
 
@@ -8,6 +8,8 @@ Open `index.html` for a local preview. The production site is [racmb.vercel.app]
 - `events.html`: 18 curated club activities posted from **1 July 2026** onward, with local images, search, category filters and links to the original Instagram posts. The date shown is the post date, which may differ from the event date. Birthday and greeting posts are excluded. The archive remains visible if Meta access expires.
 - `members.html`: Board of Directors, followed by regular members.
 - `projects.html`: redirects older bookmarks to Events.
+
+The clean paths are configured in `vercel.json`: `/about`, `/theme`, `/family`, `/join`, and the other homepage sections serve `index.html` and scroll to their section without showing a hash in the URL. `/events` and `/members` serve their respective pages. Old `.html` links redirect to the clean paths. `preview.js` mirrors those routes locally.
 
 The landing page has a prominent welcome headline, a short club introduction, and Join us / Learn more links. The welcome text enters in a short sequence and the central logo animates gently within the white hero on each homepage load or refresh; there is no full-screen intro. Page headings and section content appear as they enter the viewport, with subtle feedback on navigation, photos, and cards. The page uses `images/logo/clublogo.png` in the header and fixed circular hero logo. Seven smaller colored circles overlap the rotating outer ring, each with a number and short focus-area name. The labels counter-rotate so they stay upright. Clicking any circle opens the [Rotary areas of focus page](https://rotary.ie/foundation/areas-of-focus/) in a new tab. Edit the labels and full names in `index.html` and their colors in `style.css`. Visitors who request reduced motion see a static ring. The theme section uses a larger `images/logo/thematiclogo.png` with a gentle floating animation.
 
