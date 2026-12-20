@@ -409,14 +409,14 @@ function observeReveals(scope = document) {
       entry.target.classList.add('is-visible');
       revealObserver.unobserve(entry.target);
     });
-  }, { threshold: .08, rootMargin: '0px 0px 30px 0px' });
+  }, { threshold: .01, rootMargin: '0px 0px 110px 0px' });
   items.forEach((item, index) => {
     item.classList.add('reveal-ready');
-    item.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 60}ms`);
+    item.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 45}ms`);
     revealObserver.observe(item);
   });
 }
-document.querySelectorAll('.section-heading, .about-content, .message-card, .theme-layout, .work-card, .people-preview-copy, .sponsor-copy, .sponsor-panel, .family-card, .join-copy, .contact-copy, .moment-card, #board-grid .board-card, #members-grid .board-card, .page-hero .container').forEach(item => item.classList.add('reveal-item'));
+document.querySelectorAll('.section-heading, .about-content, .message-card, .theme-layout, .work-card, .people-preview-copy, .sponsor-copy, .sponsor-panel, .family-card, .join-copy, .contact-copy, .moment-card, #board-grid .board-card, #members-grid .board-card').forEach(item => item.classList.add('reveal-item'));
 observeReveals();
 
 function createEventPlaceholder() {
