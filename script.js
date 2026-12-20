@@ -72,15 +72,15 @@ const memberIcons = {
   instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/></svg>'
 };
 
-function gmailComposeUrl(to, subject, body = '') {
-  const params = [['view', 'cm'], ['fs', '1'], ['to', to], ['su', subject], ['body', body]];
+function gmailComposeUrl(to) {
+  const params = [['view', 'cm'], ['fs', '1'], ['to', to]];
   return `https://mail.google.com/mail/?${params.map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&')}`;
 }
 
 function memberLink(member, kind) {
   const value = (member[kind] || '').trim();
   if (kind === 'email' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-    return gmailComposeUrl(value, `Message for ${member.name}`);
+    return gmailComposeUrl(value);
   }
   if (kind === 'phone') {
     const number = value.replace(/[\s().-]/g, '');
@@ -281,11 +281,7 @@ if (year) year.textContent = String(new Date().getFullYear());
 
 const joinGmail = document.querySelector('#join-gmail');
 if (joinGmail) {
-  joinGmail.href = gmailComposeUrl(
-    'rac.matribhumi@gmail.com',
-    'Interested in joining RACMB',
-    'Hello RACMB team,\n\nI am interested in joining the Rotaract Club of Matribhumi Baluwatar. Please share the membership details and upcoming opportunities.\n\nMy name: \nMy phone number: \n\nThank you.'
-  );
+  joinGmail.href = gmailComposeUrl('rac.matribhumi@gmail.com');
 }
 
 let revealObserver;
