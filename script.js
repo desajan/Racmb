@@ -21,10 +21,11 @@ const members = [
   { name: 'Rtr. Rajat Bhatta', role: 'Member', imagePath: 'images/members/rajatbhatta.jpg', email: 'bhattarajat10@gmail.com', phone: '9863243798', instagram: 'https://www.instagram.com/_rajat_bhatta_/' },
   { name: 'Rtr. Mahesh Subedi', role: 'Member', imagePath: 'images/members/mahesh.jpeg', email: 'maheshsubedi2019@gmail.com', phone: '9762410147', instagram: 'https://www.instagram.com/i_am_lefty147/' },
   { name: 'Rtr. Aayush Manandhar', role: 'Member', imagePath: 'images/members/ayushmanadhar.jpg', email: 'ayushmanandhar94@gmail.com', phone: '9861611485', instagram: 'https://www.instagram.com/lolxdyesusername24/' },
-  { name: 'Rtr. Nishant Timalsina', role: 'Member', imagePath: 'images/members/nishant.jfif', email: 'nishanttimilsena07@gmail.com', phone: '9763443717', instagram: 'https://www.instagram.com/nishaant.3717/' },
+  { name: 'Rtr. Nishant Timalsina', role: 'Member', imagePath: 'images/members/nishant.jfif', photoClass: 'portrait-nishant', email: 'nishanttimilsena07@gmail.com', phone: '9763443717', instagram: 'https://www.instagram.com/nishaant.3717/' },
   { name: 'Rtr. Sikshya Paudel', role: 'Member', imagePath: 'images/members/shikshya.jpeg', email: 'sikshyapaudel58@gmail.com', phone: '9766814888', instagram: 'https://www.instagram.com/shya.inshade/' },
-  { name: 'Rtr. Pralon Basnet', role: 'Member', imagePath: 'images/members/pralon.jpg', email: 'pralonbasnet05@gmail.com', phone: '9842474528', instagram: 'https://www.instagram.com/pralon.basnet/' },
-  { name: 'Rtr. Aadesh Raj Panthee', role: 'Member', image: '', email: 'aadeshrajpanthee@gmail.com', phone: '9766796632', instagram: 'https://www.instagram.com/aaadeshh.p/' }
+  { name: 'Rtr. Pralon Basnet', role: 'Member', imagePath: 'images/members/pralon.jpg', photoClass: 'portrait-pralon', email: 'pralonbasnet05@gmail.com', phone: '9842474528', instagram: 'https://www.instagram.com/pralon.basnet/' },
+  { name: 'Rtr. Aadesh Raj Panthee', role: 'Member', imagePath: 'images/members/Aadesh Raj Panthee.jpg', email: 'aadeshrajpanthee@gmail.com', phone: '9766796632', instagram: 'https://www.instagram.com/aaadeshh.p/' },
+  { name: 'Rtr. Ichchha Khanal', role: 'Member', imagePath: 'images/members/ichhya khanal.jpg', email: 'ichchhakhanal173@gmail.com', phone: '9767609469', instagram: '' }
 ];
 
 // Leaders in the Matribhumi Baluwatar family. Add the remaining contacts here.
@@ -143,6 +144,7 @@ function createPersonCard(member, { showInstagram = true, headingTag = 'h3' } = 
   if (member.image || member.imagePath) {
     const image = document.createElement('img');
     image.src = member.imagePath || 'images/bod/' + member.image + '.jpg';
+    if (member.photoClass) image.classList.add(member.photoClass);
     image.alt = member.name;
     image.loading = 'lazy';
     image.width = 600;

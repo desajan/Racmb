@@ -287,6 +287,8 @@ em { font-style: normal; color: var(--accent); }
 .board-grid:not(.members-grid) .board-card:first-child { grid-column: 1 / -1; width: calc((100% - 57px) / 4); justify-self: center; }
 .board-photo { height: 270px; overflow: hidden; background: #ebedf1; }
 .board-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.members-grid .portrait-nishant { object-position: center 70%; transform: translateY(-9px) scale(1.04); }
+.members-grid .portrait-pralon { object-position: center 80%; }
 .photo-placeholder { position: relative; display: grid; place-items: center; background: #e7ebf1; color: var(--navy); font: 800 3rem Manrope, sans-serif; }
 .photo-placeholder img { width: 100%; height: 100%; object-fit: cover; }
 .photo-placeholder span { position: absolute; display: grid; place-items: center; width: 62px; height: 62px; margin-top: 115px; border-radius: 50%; background: rgba(255,255,255,.93); font-size: 1.2rem; }
