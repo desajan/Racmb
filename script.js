@@ -60,7 +60,7 @@ const familyClubs = [
   {
     name: 'Interact Club of Golden Gate International College', type: 'Interact club',
     leaders: [
-      { name: 'Itr. Bivan Chaulagain', role: 'President', imagePath: 'images/Family/bivancaulagain.jpg', phone: '', email: '' },
+      { name: 'Itr. Bivan Chaulagain', role: 'President', imagePath: 'images/Family/bivancaulagain.jpg', phone: '984-9090054', email: 'chaulagainbivan@gmail.com' },
       { name: 'Itr. Pratik Gupta', role: 'Secretary', imagePath: 'images/Family/pratikgupta.jpg', phone: '981-6445987', email: 'guptapratik087@gmail.com' }
     ]
   }
